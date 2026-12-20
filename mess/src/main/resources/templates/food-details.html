@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${food.name + ' | Sakshi Mess'}">
+        Food Details | Sakshi Mess
+    </title>
+
+    <!-- Google Font -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Existing CSS -->
+    <link rel="stylesheet"
+          th:href="@{/CSS/navbar.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/CSS/footer.css}">
+
+    <!-- Food Details CSS -->
+    <link rel="stylesheet"
+          th:href="@{/CSS/food-details.css}">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="food-details-page">
+
+    <div class="details-container">
+
+        <!-- Back Button -->
+
+        <a href="/menu"
+           class="back-menu-btn">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to Menu
+
+        </a>
+
+
+        <!-- ================= PRODUCT SECTION ================= -->
+
+        <section class="food-product-card">
+
+
+            <!-- ================= IMAGE ================= -->
+
+            <div class="food-image-section">
+
+                <div class="main-food-image">
+
+                    <img th:src="${food.imageUrl}"
+                         th:alt="${food.name}">
+
+                    <!-- Food Type -->
+
+                    <div th:if="${food.foodType == 'Veg'}"
+                         class="food-type-badge veg">
+
+                        <span class="badge-dot"></span>
+
+                        Vegetarian
+
+                    </div>
+
+                    <div th:if="${food.foodType == 'Non-Veg'}"
+                         class="food-type-badge nonveg">
+
+                        <span class="badge-dot"></span>
+
+                        Non-Vegetarian
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= FOOD INFORMATION ================= -->
+
+            <div class="food-information">
+
+
+                <!-- Category -->
+
+                <div class="food-category">
+
+                    <i class="fa-solid fa-utensils"></i>
+
+                    <span th:text="${food.category}">
+                        Category
+                    </span>
+
+                </div>
+
+
+                <!-- Food Name -->
+
+                <h1 th:text="${food.name}">
+                    Food Name
+                </h1>
+
+
+                <!-- Short description -->
+
+                <p class="food-description"
+                   th:text="${food.description}">
+                    Delicious food prepared with fresh ingredients.
+                </p>
+
+
+                <!-- Price -->
+
+                <div class="price-section">
+
+                    <span class="price-label">
+                        Price
+                    </span>
+
+                    <div class="food-price">
+
+                        <span>₹</span>
+
+                        <strong th:text="${food.price}">
+                            120
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Availability -->
+
+                <div class="availability-section">
+
+                    <span th:if="${food.available}"
+                          class="available-status">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        Available for Order
+
+                    </span>
+
+                    <span th:unless="${food.available}"
+                          class="unavailable-status">
+
+                        <i class="fa-solid fa-circle-xmark"></i>
+
+                        Currently Unavailable
+
+                    </span>
+
+                </div>
+
+
+                <!-- ================= ORDER AREA ================= -->
+
+                <div th:if="${food.available}"
+                     class="order-section">
+
+
+                    <!-- Quantity -->
+
+                    <div class="quantity-section">
+
+                        <label>
+                            Quantity
+                        </label>
+
+                        <div class="quantity-control">
+
+                            <button type="button"
+                                    id="decreaseQuantity">
+
+                                <i class="fa-solid fa-minus"></i>
+
+                            </button>
+
+                            <span id="quantity">
+                                1
+                            </span>
+
+                            <button type="button"
+                                    id="increaseQuantity">
+
+                                <i class="fa-solid fa-plus"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Buttons -->
+
+                    <div class="action-buttons">
+
+                        <button type="button"
+                                id="addToCartBtn"
+                                class="add-cart-details-btn"
+                                th:data-id="${food.id}">
+
+                            <i class="fa-solid fa-cart-plus"></i>
+
+                            Add to Cart
+
+                        </button>
+
+
+                        <button type="button"
+                                id="buyNowBtn"
+                                class="buy-now-btn"
+                                th:data-id="${food.id}">
+
+                            <i class="fa-solid fa-bolt"></i>
+
+                            Buy Now
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Unavailable -->
+
+                <div th:unless="${food.available}"
+                     class="unavailable-box">
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                    <div>
+
+                        <strong>
+                            Currently Unavailable
+                        </strong>
+
+                        <p>
+                            This item is not available for ordering
+                            at the moment.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= TRUST INFORMATION ================= -->
+
+                <div class="food-features">
+
+                    <div class="feature-item">
+
+                        <div class="feature-icon">
+
+                            <i class="fa-solid fa-kitchen-set"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Freshly Prepared
+                            </strong>
+
+                            <span>
+                                Prepared fresh for every order
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="feature-item">
+
+                        <div class="feature-icon">
+
+                            <i class="fa-solid fa-house"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Home Style
+                            </strong>
+
+                            <span>
+                                Traditional homemade taste
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="feature-item">
+
+                        <div class="feature-icon">
+
+                            <i class="fa-solid fa-shield-heart"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Hygienically Prepared
+                            </strong>
+
+                            <span>
+                                Quality ingredients and preparation
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ABOUT FOOD ================= -->
+
+        <section class="about-food-section">
+
+            <div class="section-heading">
+
+                <span>
+                    ABOUT THIS ITEM
+                </span>
+
+                <h2>
+                    Enjoy Fresh & Delicious Food
+                </h2>
+
+            </div>
+
+
+            <div class="about-food-content">
+
+                <div class="about-card">
+
+                    <div class="about-icon">
+
+                        <i class="fa-solid fa-bowl-food"></i>
+
+                    </div>
+
+                    <h3>
+                        Fresh Preparation
+                    </h3>
+
+                    <p>
+                        Our food is prepared with care using
+                        fresh ingredients to provide a delicious
+                        and satisfying meal.
+                    </p>
+
+                </div>
+
+
+                <div class="about-card">
+
+                    <div class="about-icon">
+
+                        <i class="fa-solid fa-leaf"></i>
+
+                    </div>
+
+                    <h3>
+                        Quality Ingredients
+                    </h3>
+
+                    <p>
+                        We focus on using good-quality ingredients
+                        while preparing food for our customers.
+                    </p>
+
+                </div>
+
+
+                <div class="about-card">
+
+                    <div class="about-icon">
+
+                        <i class="fa-solid fa-heart"></i>
+
+                    </div>
+
+                    <h3>
+                        Made With Care
+                    </h3>
+
+                    <p>
+                        Every meal is prepared with attention to
+                        taste, quality and customer satisfaction.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= RELATED FOOD ================= -->
+
+        <section class="related-food-section"
+                 th:if="${!relatedFoods.isEmpty()}">
+
+            <div class="section-heading">
+
+                <span>
+                    YOU MAY ALSO LIKE
+                </span>
+
+                <h2>
+                    More From This Category
+                </h2>
+
+            </div>
+
+
+            <div class="related-food-grid">
+
+                <div class="related-food-card"
+                     th:each="item : ${relatedFoods}"
+                     th:data-id="${item.id}"
+                     onclick="openRelatedFood(this)">
+
+
+                    <div class="related-image">
+
+                        <img th:src="${item.imageUrl}"
+                             th:alt="${item.name}">
+
+                        <span class="related-type"
+                              th:if="${item.foodType == 'Veg'}">
+
+                            <i class="fa-solid fa-leaf"></i>
+
+                        </span>
+
+                        <span class="related-type nonveg"
+                              th:if="${item.foodType == 'Non-Veg'}">
+
+                            <i class="fa-solid fa-drumstick-bite"></i>
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="related-info">
+
+                        <span class="related-category"
+                              th:text="${item.category}">
+                            Category
+                        </span>
+
+                        <h3 th:text="${item.name}">
+                            Food Name
+                        </h3>
+
+                        <div class="related-bottom">
+
+                            <strong>
+
+                                ₹<span th:text="${item.price}">
+                                    100
+                                </span>
+
+                            </strong>
+
+                            <span class="view-item">
+
+                                View
+
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+
+<!-- ================= PAGE JAVASCRIPT ================= -->
+
+<script>
+
+const foodId =
+    document.getElementById("addToCartBtn")?.dataset.id;
+
+let quantity = 1;
+
+
+/* ================= QUANTITY ================= */
+
+const quantityDisplay =
+    document.getElementById("quantity");
+
+const decreaseButton =
+    document.getElementById("decreaseQuantity");
+
+const increaseButton =
+    document.getElementById("increaseQuantity");
+
+
+if (decreaseButton) {
+
+    decreaseButton.addEventListener("click", function () {
+
+        if (quantity > 1) {
+
+            quantity--;
+
+            quantityDisplay.textContent = quantity;
+
+        }
+
+    });
+
+}
+
+
+if (increaseButton) {
+
+    increaseButton.addEventListener("click", function () {
+
+        if (quantity < 20) {
+
+            quantity++;
+
+            quantityDisplay.textContent = quantity;
+
+        }
+
+    });
+
+}
+
+
+/* ================= ADD TO CART ================= */
+
+const addToCartButton =
+    document.getElementById("addToCartBtn");
+
+
+if (addToCartButton) {
+
+    addToCartButton.addEventListener("click", async function () {
+
+        const loggedIn = await checkLogin();
+
+        if (!loggedIn) {
+
+            window.location.href =
+                "/login?redirect=" +
+                encodeURIComponent(window.location.pathname);
+
+            return;
+
+        }
+
+
+        const response =
+            await fetch("/api/foods/" + foodId);
+
+
+        if (!response.ok) {
+
+            alert("Unable to get food information.");
+
+            return;
+
+        }
+
+
+        const food = await response.json();
+
+
+        let cart =
+            JSON.parse(localStorage.getItem("mealmateCart")) || [];
+
+
+        const existingIndex =
+            cart.findIndex(item => item.id === food.id);
+
+
+        if (existingIndex > -1) {
+
+            cart[existingIndex].quantity =
+                (cart[existingIndex].quantity || 1) + quantity;
+
+        } else {
+
+            cart.push({
+
+                id: food.id,
+
+                name: food.name,
+
+                price: food.price,
+
+                imageUrl: food.imageUrl,
+
+                category: food.category,
+
+                quantity: quantity
+
+            });
+
+        }
+
+
+        localStorage.setItem(
+            "mealmateCart",
+            JSON.stringify(cart)
+        );
+
+
+        window.location.href = "/cart";
+
+    });
+
+}
+
+
+/* ================= BUY NOW ================= */
+
+
+/* ================= BUY NOW ================= */
+
+const buyNowButton = document.getElementById("buyNowBtn");
+
+if (buyNowButton) {
+    buyNowButton.addEventListener("click", async function () {
+        const loggedIn = await checkLogin();
+
+        if (!loggedIn) {
+            window.location.href =
+                "/login?redirect=" +
+                encodeURIComponent(window.location.pathname);
+
+            return;
+        }
+
+        const foodId = buyNowButton.dataset.id;
+
+        if (!foodId || quantity < 1 || quantity > 20) {
+            alert("Please select a valid food item and quantity.");
+            return;
+        }
+
+        buyNowButton.disabled = true;
+
+        try {
+            const response = await fetch(
+                "/api/foods/" + encodeURIComponent(foodId),
+                {
+                    method: "GET",
+                    credentials: "same-origin",
+                    headers: { "Accept": "application/json" },
+                    cache: "no-store"
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to get food information.");
+            }
+
+            const food = await response.json();
+
+            if (food.available === false) {
+                throw new Error("This food item is currently unavailable.");
+            }
+
+            const buyNowItem = {
+                id: food.id,
+                name: food.name,
+                price: Number(food.price),
+                imageUrl: food.imageUrl,
+                category: food.category,
+                quantity: quantity
+            };
+
+            if (
+                !Number.isFinite(buyNowItem.price) ||
+                buyNowItem.price < 0
+            ) {
+                throw new Error("The food price is invalid.");
+            }
+
+            // Store the selected item separately from the regular cart.
+            localStorage.setItem(
+                "buyNowItem",
+                JSON.stringify(buyNowItem)
+            );
+
+            // Tell checkout to use this item, not the entire cart.
+            window.location.href = "/checkout";
+
+        } catch (error) {
+            alert(error.message || "Unable to continue to checkout.");
+            buyNowButton.disabled = false;
+        }
+    });
+}
+
+/* ================= LOGIN CHECK ================= */
+
+async function checkLogin() {
+
+    try {
+
+        const response =
+            await fetch("/api/auth/status", {
+
+                method: "GET",
+
+                credentials: "same-origin"
+
+            });
+
+
+        if (!response.ok) {
+
+            return false;
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        return data.loggedIn === true;
+
+    } catch (error) {
+
+        console.error(
+            "Authentication check failed:",
+            error
+        );
+
+        return false;
+
+    }
+
+}
+
+
+/* ================= RELATED FOOD ================= */
+
+function openRelatedFood(element) {
+
+    const id =
+        element.dataset.id;
+
+    if (id) {
+
+        window.location.href =
+            "/food/" + id;
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>

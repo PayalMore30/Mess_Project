@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MealMate | My Cart</title>
+
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <!-- Existing Navbar CSS -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/navbar.css}">
+
+
+    <!-- Existing Footer CSS -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/footer.css}">
+
+
+    <!-- Cart CSS -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/cart.css}">
+
+</head>
+
+
+<body>
+
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<!-- =====================================================
+     CART PAGE HEADER
+===================================================== -->
+
+<section class="cart-hero">
+
+    <div class="container">
+
+        <div class="cart-hero-content">
+
+            <span class="cart-tag">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                YOUR CART
+
+            </span>
+
+
+            <h1>
+                My Shopping Cart
+            </h1>
+
+
+            <p>
+                Review your selected meals before
+                proceeding to checkout.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CART SECTION
+===================================================== -->
+
+<section class="cart-section">
+
+    <div class="container">
+
+
+        <!-- ==============================================
+             EMPTY CART
+        =============================================== -->
+
+        <div id="emptyCart"
+             class="empty-cart"
+             style="display: none;">
+
+            <div class="empty-cart-icon">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+            </div>
+
+
+            <h2>
+                Your Cart Is Empty
+            </h2>
+
+
+            <p>
+                You haven't added any meals to your cart yet.
+            </p>
+
+
+            <a th:href="@{/menu}"
+               class="continue-shopping-btn">
+
+                <i class="fa-solid fa-utensils"></i>
+
+                Explore Menu
+
+            </a>
+
+        </div>
+
+
+
+        <!-- ==============================================
+             CART CONTENT
+        =============================================== -->
+
+        <div id="cartContent"
+             class="cart-content">
+
+
+            <!-- LEFT SIDE -->
+
+            <div class="cart-items-section">
+
+
+                <div class="cart-heading">
+
+                    <div>
+
+                        <span>
+                            YOUR SELECTION
+                        </span>
+
+                        <h2>
+                            Cart Items
+                        </h2>
+
+                    </div>
+
+
+                    <button id="clearCartBtn"
+                            class="clear-cart-btn">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                        Clear Cart
+
+                    </button>
+
+                </div>
+
+
+                <!-- Cart Items will be inserted here -->
+
+                <div id="cartItems"
+                     class="cart-items">
+
+                </div>
+
+
+                <!-- Continue Shopping -->
+
+                <a th:href="@{/menu}"
+                   class="continue-shopping">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Continue Shopping
+
+                </a>
+
+            </div>
+
+
+
+            <!-- RIGHT SIDE - ORDER SUMMARY -->
+
+            <div class="order-summary">
+
+
+                <h2>
+                    Order Summary
+                </h2>
+
+
+                <div class="summary-line">
+
+                    <span>
+                        Items
+                    </span>
+
+                    <strong id="summaryItems">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-line">
+
+                    <span>
+                        Subtotal
+                    </span>
+
+                    <strong id="subtotal">
+                        ₹0.00
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-line">
+
+                    <span>
+                        Delivery
+                    </span>
+
+                    <strong id="deliveryCharge">
+                        ₹0.00
+                    </strong>
+
+                </div>
+
+
+                <div class="free-delivery">
+
+                    <i class="fa-solid fa-truck-fast"></i>
+
+                    Free delivery on orders above ₹500
+
+                </div>
+
+
+                <div class="summary-divider">
+                </div>
+
+
+                <div class="summary-total">
+
+                    <span>
+                        Total
+                    </span>
+
+                    <strong id="grandTotal">
+                        ₹0.00
+                    </strong>
+
+                </div>
+
+
+                <button id="checkoutBtn"
+                        class="checkout-btn">
+
+                    Proceed to Checkout
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+
+                <div class="secure-payment">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    Secure & Safe Ordering
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<!-- =====================================================
+     CART JAVASCRIPT
+===================================================== -->
+
+<script th:src="@{/js/cart.js}"></script>
+
+<script th:src="@{/js/menu.js}"></script>
+</body>
+
+</html>

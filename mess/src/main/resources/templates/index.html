@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="_csrf" content="">
+<meta name="_csrf_header" content="">
+    <title>SakshiMess | Fresh Homemade Meals</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet"
+          th:href="@{/CSS/navbar.css}">
+          
+    <link rel="stylesheet"
+          th:href="@{/CSS/footer.css}">
+    
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     1. NAVIGATION BAR
+===================================================== -->
+
+ <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<!-- =====================================================
+     2. HERO SECTION
+===================================================== -->
+
+<!-- =========================================================
+   4. HERO SECTION
+========================================================= -->
+<section class="hero">
+    <div class="hero-container">
+
+        <!-- Hero Content -->
+        <div class="hero-content">
+            <div class="hero-tag">
+                <i class="fa-solid fa-utensils"></i>
+                <span>Fresh &amp; Healthy Daily Meals</span>
+            </div>
+
+            <h1> Delicious Home-Cooked Meals <span>Delivered Daily</span>
+            </h1>
+
+            <p> Experience the taste of hygienic, nutritious, and freshly cooked mess food delivered right to your doorstep at affordable monthly plans. </p>
+
+            <div class="hero-buttons">
+                <a href="#menu" class="primary-btn">
+                    Explore Today's Menu <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <a href="#plans" class="secondary-btn">
+                    View Subscription Plans </a>
+            </div>
+        </div>
+
+        <!-- Hero Image (Rotating Top-View Thali) -->
+        <div class="hero-image">
+            <!-- Add id="heroThaliImg" and class="fade-image" -->
+            <img id="heroThaliImg" src="images/veg-thali.png" alt="Fresh Indian Homemade Thali" class="fade-image">
+
+            <div class="food-card">
+                <div class="food-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <div>
+                    <strong>Fast Delivery</strong>
+                    <p>Hot &amp; Fresh in 30 Mins</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- =====================================================
+     3. SEARCH MEALS SECTION
+===================================================== -->
+<section class="search-section">
+    <div class="container">
+        <div class="search-card">
+
+            <!-- Text Content -->
+            <div class="search-text">
+                <span class="search-badge">
+                    <i class="fa-solid fa-fire-flame-curry"></i> FIND YOUR FAVORITE
+                </span>
+                <h2>What would you like to eat today?</h2>
+                <p>Search from our fresh, hygienic, and delicious daily mess menu.</p>
+            </div>
+
+            <!-- Search Bar & Tags -->
+            <div class="search-wrapper">
+                <div class="search-box">
+                    <div class="search-input-wrapper">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput" placeholder="Search meals like Dal, Rice, Paneer, Roti...">
+                    </div>
+                    <button class="search-btn" id="searchBtn">
+                        <span>Search</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Popular Quick Suggestion Tags -->
+                <div class="search-tags">
+                    <span class="tag-title">Popular:</span>
+                    <button type="button" class="search-tag-btn">Veg Thali</button>
+                    <button type="button" class="search-tag-btn">Paneer</button>
+                    <button type="button" class="search-tag-btn">Non-Veg</button>
+                    <button type="button" class="search-tag-btn">Dal Tadka</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+<!-- =====================================================
+     4. WHY CHOOSE MEALMATE
+===================================================== -->
+<section class="features">
+    <div class="container">
+
+        <!-- Section Header -->
+        <div class="features-header">
+            <span class="features-badge">WHY CHOOSE MEALMATE</span>
+            <h2>Fresh, Hygienic &amp; Affordable Daily Dining</h2>
+        </div>
+
+        <div class="feature-box">
+
+            <!-- Feature 1 -->
+            <div class="feature">
+                <div class="feature-icon-wrapper">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <div class="feature-content">
+                    <h3>Fresh Ingredients</h3>
+                    <p>Farm-fresh, handpicked quality ingredients used in every meal.</p>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="feature">
+                <div class="feature-icon-wrapper">
+                    <i class="fa-solid fa-shield-heart"></i>
+                </div>
+                <div class="feature-content">
+                    <h3>Hygienic Preparation</h3>
+                    <p>Clean, sanitized, and home-style cooked with ultimate care.</p>
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="feature">
+                <div class="feature-icon-wrapper">
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                </div>
+                <div class="feature-content">
+                    <h3>Affordable Pricing</h3>
+                    <p>Pocket-friendly daily meals and flexible monthly subscription plans.</p>
+                </div>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="feature">
+                <div class="feature-icon-wrapper">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </div>
+                <div class="feature-content">
+                    <h3>Fast &amp; Easy Ordering</h3>
+                    <p>Hassle-free ordering with instant delivery right to your door.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="menu-section" id="menu">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-badge">
+                <i class="fa-solid fa-fire"></i> DAILY MESS MENU
+            </span>
+            <h2>Fresh &amp; Healthy Home-Cooked Meals</h2>
+            <p>Select your favorite meal box prepared with pure ingredients and traditional recipes.</p>
+        </div>
+
+        <!-- <div class="menu-tabs">
+            <button class="tab-btn active" onclick="filterCategory('all')">All Meals</button>
+            <button class="tab-btn" onclick="filterCategory('veg')"><i class="fa-solid fa-leaf"></i> Pure Veg</button>
+            <button class="tab-btn" onclick="filterCategory('nonveg')"><i class="fa-solid fa-drumstick-bite"></i> Non-Veg</button>
+            <button class="tab-btn" onclick="filterCategory('combos')"><i class="fa-solid fa-bowl-food"></i> Combos</button>
+        </div> -->
+
+        <div class="modern-food-grid">
+
+            <div class="modern-card veg combos">
+                <div class="card-media">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuQpP7S5reoZcxjDTF9yRp_AiCm0PxUqUHrhUCTdFpMA&s=10" alt="Poha & Tea">
+                    <span class="diet-tag veg"><i class="fa-solid fa-circle"></i> Pure Veg</span>
+                    <div class="floating-price">₹50</div>
+                </div>
+
+                <div class="card-body">
+                    <div class="card-meta">
+                        <span class="rating"><i class="fa-solid fa-star"></i> 4.8 (120+)</span>
+                        <span class="prep-time"><i class="fa-solid fa-clock"></i> 15 min</span>
+                    </div>
+
+                    <h3>Poha &amp; Special Chai</h3>
+                    <p>Mildly spiced flattened rice cooked with peanuts, curry leaves, and fresh lemon, served with hot tea.</p>
+
+                    <div class="card-action">
+                        <button class="custom-add-btn">
+                            <span>Add To Meal Box</span>
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modern-card veg">
+                <div class="card-media">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9RG_XKJbDF5MLsP7wmrCcElx8MFgdpB8Q_2oF8CuE3Q&s=10" alt="Special Veg Thali">
+                    <span class="diet-tag veg"><i class="fa-solid fa-circle"></i> Pure Veg</span>
+                    <div class="floating-price">₹100</div>
+                </div>
+
+                <div class="card-body">
+                    <div class="card-meta">
+                        <span class="rating"><i class="fa-solid fa-star"></i> 4.9 (350+)</span>
+                        <span class="prep-time"><i class="fa-solid fa-fire"></i> Best Seller</span>
+                    </div>
+
+                    <h3>Special North Veg Thali</h3>
+                    <p>4 Butter Rotis, Steamed Basmati Rice, Dal Tadka, Paneer Butter Masala, Fresh Salad &amp; Gulab Jamun.</p>
+
+                    <div class="card-action">
+                        <button class="custom-add-btn">
+                            <span>Add To Meal Box</span>
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modern-card veg combos">
+                <div class="card-media">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8AUJIblx6X-DvPrD_81MR3qNGOUG0rlGfORDl6BvY8g&s=10" alt="Dal Rice Combo">
+                    <span class="diet-tag veg"><i class="fa-solid fa-circle"></i> Pure Veg</span>
+                    <div class="floating-price">₹80</div>
+                </div>
+
+                <div class="card-body">
+                    <div class="card-meta">
+                        <span class="rating"><i class="fa-solid fa-star"></i> 4.7 (95+)</span>
+                        <span class="prep-time"><i class="fa-solid fa-heart"></i> Homestyle</span>
+                    </div>
+
+                    <h3>Dal Tadka &amp; Jeera Rice</h3>
+                    <p>Yellow Arhar Dal tempered with desi ghee &amp; cumin, paired with fragrant long-grain Jeera Rice.</p>
+
+                    <div class="card-action">
+                        <button class="custom-add-btn">
+                            <span>Add To Meal Box</span>
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modern-card nonveg">
+                <div class="card-media">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIJKDNAo2JmUId2EL_QLTic76shJP2IwM2yumUXSfJJg&s=10" alt="Chicken Thali">
+                    <span class="diet-tag nonveg"><i class="fa-solid fa-triangle-exclamation"></i> Non-Veg</span>
+                    <div class="floating-price">₹150</div>
+                </div>
+
+                <div class="card-body">
+                    <div class="card-meta">
+                        <span class="rating"><i class="fa-solid fa-star"></i> 4.9 (420+)</span>
+                        <span class="prep-time"><i class="fa-solid fa-fire"></i> Chef Special</span>
+                    </div>
+
+                    <h3>Desi Style Chicken Thali</h3>
+                    <p>Homestyle Chicken Curry, 3 Tandoori Rotis, Basmati Rice, Onion Salad &amp; Sweet dish.</p>
+
+                    <div class="card-action">
+                        <button class="custom-add-btn">
+                            <span>Add To Meal Box</span>
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="view-menu">
+            <a th:href="@{/menu}" class="explore-menu-btn">
+                <span>Explore Complete Weekly Menu</span>
+                <i class="fa-solid fa-arrow-right-long"></i>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =====================================================
+     6. SUBSCRIPTION PLANS SECTION (MATCHED THEME)
+===================================================== -->
+<section class="subscription-section" id="plans">
+    <div class="container">
+
+        <!-- Section Heading -->
+        <div class="section-heading">
+            <span class="section-badge">
+                <i class="fa-solid fa-crown"></i> SUBSCRIPTION PLANS
+            </span>
+            <h2>Choose Your Meal Subscription</h2>
+            <p>Fresh, hygienic, home-cooked meals delivered daily on your preferred schedule.</p>
+        </div>
+
+        <!-- Plans Cards Grid -->
+        <div class="subscription-grid">
+
+            <!-- Card 1: Daily Lunch -->
+            <a th:href="@{/plans}" class="sub-card-link">
+                <div class="sub-card">
+                    <div class="calendar-badge">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+
+                    <div class="card-image-box">
+                        <img src="/images/thali-plan1.png">
+                    </div>
+
+                    <div class="card-details">
+                        <span class="plan-tag">ESSENTIAL PASS</span>
+                        <h3>Daily Lunch</h3>
+                        <p class="plan-desc">Fresh afternoon meal packed in insulated tiffins or served fresh at our mess counter.</p>
+                        <div class="plan-price">₹2,000 <span>/ month</span></div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Card 2: Lunch + Dinner -->
+            <a th:href="@{/plans}" class="sub-card-link">
+                <div class="sub-card popular">
+                    <div class="calendar-badge highlight">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+
+                    <div class="card-image-box">
+                        <img src="/images/thali-plan2.png">
+                    </div>
+
+                    <div class="card-details">
+                        <span class="plan-tag highlight">BEST VALUE PASS</span>
+                        <h3>Lunch + Dinner</h3>
+                        <p class="plan-desc">Complete daily nutrition for working professionals &amp; students. Includes free Sunday sweets.</p>
+                        <div class="plan-price">₹3,500 <span>/ month</span></div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Card 3: Full Day Pass -->
+            <a th:href="@{/plans}" class="sub-card-link">
+                <div class="sub-card">
+                    <div class="calendar-badge">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+
+                    <div class="card-image-box">
+                        <img src="/images/thali-plan3.png">
+                    </div>
+
+                    <div class="card-details">
+                        <span class="plan-tag">ALL INCLUSIVE</span>
+                        <h3>Full Day Pass</h3>
+                        <p class="plan-desc">Zero cooking or grocery worries. Breakfast, Lunch, and Dinner provided daily.</p>
+                        <div class="plan-price">₹5,000 <span>/ month</span></div>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+
+        <!-- Central Action Button -->
+        <div class="subscribe-action">
+            <a th:href="@{/plans}" class="subscribe-btn">Subscribe Now</a>
+        </div>
+
+    </div>
+</section>
+
+
+
+<!-- =====================================================
+     8. CUSTOMER TESTIMONIALS (PURE CSS AUTO-SLIDER)
+===================================================== -->
+<section class="testimonials-section">
+    <div class="container">
+
+        <!-- Section Heading -->
+        <div class="section-heading">
+            <span class="section-badge">
+                <i class="fa-solid fa-heart"></i> OUR CUSTOMERS
+            </span>
+            <h2>What Our Customers Say</h2>
+            <p>We are happy to serve delicious, home-cooked food to our valued community.</p>
+        </div>
+
+        <!-- Slider Stage Container -->
+        
+        <div class="testimonial-slider-box">
+    		<div class="slider-track" id="customerReviewList">
+        		<div class="testimonial-card">
+            	<p class="review-text">Loading customer reviews...</p>
+        		</div>
+    		</div>
+		</div>
+		
+        <div class="testimonial-slider-box">
+            <div class="slider-track">
+
+                
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+<!-- =====================================================
+     9. FOOD GALLERY (MODERN ENHANCED UI)
+===================================================== -->
+<section class="gallery-section">
+    
+    <!-- Background Glow Elements -->
+    <div class="gallery-bg-glow glow-top"></div>
+    <div class="gallery-bg-glow glow-bottom"></div>
+
+    <div class="container">
+
+        <!-- Section Heading -->
+        <div class="section-heading">
+            <span class="section-badge">
+                <i class="fa-solid fa-utensils"></i> OUR FOOD
+            </span>
+            <h2>Fresh Food, Happy Customers</h2>
+            <p>Take a look at some of our delicious, hygienic, homemade-style meals prepared daily with love.</p>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid">
+
+            <!-- Item 1 (Featured Big Card) -->
+            <div class="gallery-item featured-item">
+                <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=700&q=80" alt="Indian Food">
+                <div class="gallery-overlay">
+                    <div class="overlay-content">
+                        <span class="category-tag">Traditional</span>
+                        <h4>Indian Thali</h4>
+                        <div class="zoom-icon">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80" alt="Homemade Food">
+                <div class="gallery-overlay">
+                    <div class="overlay-content">
+                        <span class="category-tag">Fresh Daily</span>
+                        <h4>Homemade Meal</h4>
+                        <div class="zoom-icon">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=700&q=80" alt="Healthy Food">
+                <div class="gallery-overlay">
+                    <div class="overlay-content">
+                        <span class="category-tag">Balanced</span>
+                        <h4>Healthy Meal</h4>
+                        <div class="zoom-icon">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?auto=format&fit=crop&w=700&q=80" alt="Delicious Food">
+                <div class="gallery-overlay">
+                    <div class="overlay-content">
+                        <span class="category-tag">Chef's Special</span>
+                        <h4>Special Meal</h4>
+                        <div class="zoom-icon">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Call to Action Button -->
+        <div class="gallery-button">
+            <a href="#" class="gallery-outline-btn">
+                <span>View Full Menu</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+
+<!-- =====================================================
+     10. CALL TO ACTION (MODERN ENHANCED UI)
+===================================================== -->
+<section class="cta-section">
+    
+    <!-- Background Decorative Glowing Elements -->
+    <div class="cta-glow glow-left"></div>
+    <div class="cta-glow glow-right"></div>
+
+    <div class="container">
+        <div class="cta-card-wrapper">
+            <div class="cta-content">
+
+                <!-- Floating Icon Ring -->
+                <div class="cta-icon-ring">
+                    <div class="cta-icon">
+                        <i class="fa-solid fa-bowl-food"></i>
+                    </div>
+                </div>
+
+                <h2>Hungry? Your Meal Is Waiting!</h2>
+
+                <p>
+                    Order fresh and delicious homemade-style food from SakshiMess today. 
+                    Enjoy affordable daily meals and monthly plans delivered right to your door!
+                </p>
+
+                <!-- CTA Button Group -->
+                <div class="cta-buttons">
+                    <a th:href="@{/menu}" class="cta-btn">
+                        <span>Order Your Meal</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a th:href="@{/register}" class="cta-secondary-btn">
+                        <span>Create Account</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     11. FOOTER
+===================================================== -->
+
+<!-- Footer -->
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+
+
+<!-- JavaScript -->
+<script th:src="@{/js/script.js}"></script>
+<script th:src="@{/js/navbar.js}"></script>
+
+</body>
+
+</html>

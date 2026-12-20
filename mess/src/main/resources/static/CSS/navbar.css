@@ -1,0 +1,528 @@
+/* =====================================================
+   MEALMATE - NAVBAR CSS
+===================================================== */
+
+
+/* Main Navbar */
+
+.navbar {
+    width: 100%;
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+
+/* Navbar Container */
+
+.nav-container {
+    width: 90%;
+    max-width: 1200px;
+
+    margin: auto;
+
+    min-height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: relative;
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    text-decoration: none;
+
+    color: #222;
+
+    font-size: 28px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+
+.logo span span {
+    color: #ff6b35;
+}
+.logo span {
+    font-size:28px;
+}
+
+
+/* Logo Icon */
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ff6b35;
+
+    color: #ffffff;
+
+    border-radius: 10px;
+
+    font-size: 19px;
+}
+
+
+/* =====================================================
+   NAVIGATION MENU
+===================================================== */
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+
+    gap: 30px;
+}
+
+
+.nav-menu a {
+    position: relative;
+
+    text-decoration: none;
+
+    color: #444;
+
+    font-size: 18px;
+    font-weight: 500;
+
+    padding: 8px 0;
+
+    transition: all 0.3s ease;
+}
+
+
+.nav-menu a:hover {
+    color: #ff6b35;
+}
+
+
+/* Active Navigation */
+
+.nav-menu a.active {
+    color: #ff6b35;
+}
+
+
+.nav-menu a.active::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: #ff6b35;
+
+    border-radius: 5px;
+}
+
+
+/* =====================================================
+   NAVIGATION ACTIONS
+===================================================== */
+
+.nav-actions {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+/* Login Button */
+
+.login-btn {
+
+    text-decoration: none;
+
+    color: #444;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    padding: 9px 16px;
+
+    border-radius: 6px;
+
+    transition: all 0.3s ease;
+}
+
+
+.login-btn:hover {
+    color: #ff6b35;
+}
+
+
+/* Register Button */
+
+.register-btn {
+
+    text-decoration: none;
+
+    background: #ff6b35;
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    padding: 10px 17px;
+
+    border-radius: 6px;
+
+    transition: all 0.3s ease;
+}
+
+
+.register-btn:hover {
+
+    background: #e85a2a;
+
+    transform: translateY(-1px);
+}
+
+
+/* Profile Button */
+
+/* =====================================================
+   AUTHENTICATED USER BUTTONS
+===================================================== */
+
+/* Premium Profile Button */
+.profile-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px 6px 8px;
+    background: #f8f9fa;
+    color: #2b2d42;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 30px;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Avatar Circle Icon */
+.profile-avatar {
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, #ff6b35, #ff8c42);
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    box-shadow: 0 2px 6px rgba(255, 107, 53, 0.3);
+    transition: transform 0.25s ease;
+}
+
+/* Hover States */
+.profile-btn:hover {
+    background: #ffffff;
+    border-color: #ff6b35;
+    color: #ff6b35;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.15);
+}
+
+.profile-btn:hover .profile-avatar {
+    transform: scale(1.05);
+}
+
+/* Active State */
+.profile-btn.active {
+    border-color: #ff6b35;
+    background: #fff3ee;
+    color: #ff6b35;
+}
+
+/* Logout Button Alignment */
+.logout-btn {
+    text-decoration: none;
+    background: #ffffff;
+    color: #dc3545;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 5px;
+    border: 2px solid #f8d7da;
+    transition: all 0.25s ease;
+}
+
+.logout-btn:hover {
+    background: #dc3545;
+    color: #ffffff;
+    border-color: #dc3545;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.2);
+}
+
+/* =====================================================
+   CART
+===================================================== */
+
+.cart-icon {
+
+    position: relative;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fff3ee;
+
+    color: #ff6b35;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+
+.cart-icon:hover {
+
+    background: #ff6b35;
+
+    color: #ffffff;
+}
+
+
+/* Cart Count */
+
+#cartCount {
+
+    position: absolute;
+
+    top: -6px;
+    right: -6px;
+
+    min-width: 19px;
+    height: 19px;
+
+    padding: 0 4px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ff3b30;
+
+    color: #ffffff;
+
+    border-radius: 50%;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    border: 2px solid #ffffff;
+}
+
+
+/* =====================================================
+   MOBILE MENU BUTTON
+===================================================== */
+
+.menu-toggle {
+
+    display: none;
+
+    width: 42px;
+    height: 42px;
+
+    border: none;
+
+    background: #fff3ee;
+
+    color: #ff6b35;
+
+    border-radius: 8px;
+
+    font-size: 20px;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 992px) {
+
+    .nav-container {
+        width: 92%;
+    }
+
+
+    .nav-menu {
+        gap: 18px;
+    }
+
+
+    .nav-menu a {
+        font-size: 14px;
+    }
+
+
+    .login-btn,
+    .register-btn,
+    .profile-btn,
+    .logout-btn {
+        padding: 8px 11px;
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .nav-container {
+
+        min-height: 70px;
+
+        flex-wrap: wrap;
+    }
+
+
+    /* Show mobile button */
+
+    .menu-toggle {
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+    }
+
+
+    /* Hide normal menu initially */
+
+    .nav-menu {
+
+        display: none;
+
+        width: 100%;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        gap: 0;
+
+        padding: 15px 0;
+    }
+
+
+    /* Menu when JavaScript adds active */
+
+    .nav-menu.active {
+
+        display: flex;
+    }
+
+
+    .nav-menu a {
+
+        width: 100%;
+
+        text-align: center;
+
+        padding: 12px 0;
+    }
+
+
+    .nav-menu a.active::after {
+
+        width: 50%;
+
+        left: 25%;
+    }
+
+
+    /* Navigation actions */
+
+    .nav-actions {
+
+        display: none;
+    }
+
+
+    .nav-actions.active {
+
+        width: 100%;
+
+        display: flex;
+
+        justify-content: center;
+
+        padding-bottom: 15px;
+    }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 480px) {
+
+    .logo {
+
+        font-size: 21px;
+    }
+
+
+    .logo-icon {
+
+        width: 38px;
+        height: 38px;
+
+        font-size: 16px;
+    }
+
+
+    .menu-toggle {
+
+        width: 38px;
+        height: 38px;
+    }
+
+}

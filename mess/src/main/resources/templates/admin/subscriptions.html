@@ -1,0 +1,1265 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Management | Sakshi Mess</title>
+
+    <link rel="stylesheet" th:href="@{/CSS/admin.css}">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        .subscriptions-page {
+            padding: 24px;
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            color: #263247;
+            background: #f7f8fc;
+        }
+
+        .subscription-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 24px;
+        }
+
+        .subscription-heading h1 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 750;
+        }
+
+        .subscription-heading p {
+            margin: 7px 0 0;
+            color: #8290a3;
+            font-size: 14px;
+        }
+
+        .subscription-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border: 1px solid #e8edf3;
+            border-radius: 13px;
+            padding: 19px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .stat-card .stat-label {
+            color: #8290a3;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .stat-card .stat-number {
+            display: block;
+            font-size: 25px;
+            font-weight: 750;
+            margin-top: 9px;
+            color: #263247;
+        }
+
+        .stat-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            background: #fff1e6;
+            color: #e87924;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .stat-icon.green {
+            background: #e7f7ed;
+            color: #21834a;
+        }
+
+        .stat-icon.yellow {
+            background: #fff5df;
+            color: #bd851c;
+        }
+
+        .stat-icon.red {
+            background: #fff0ed;
+            color: #c43d2f;
+        }
+
+        .subscription-panel {
+            background: #fff;
+            border: 1px solid #e8edf3;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #edf0f4;
+        }
+
+        .panel-header h2 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .panel-header p {
+            margin: 5px 0 0;
+            color: #8290a3;
+            font-size: 13px;
+        }
+
+        .subscription-tools {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 17px 20px;
+            background: #fbfcfe;
+            border-bottom: 1px solid #edf0f4;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #98a2b3;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 11px 12px 11px 37px;
+            border: 1px solid #dce3ec;
+            border-radius: 8px;
+            outline: none;
+            box-sizing: border-box;
+            font-size: 13px;
+        }
+
+        .search-box input:focus,
+        .filter-select:focus {
+            border-color: #e87924;
+        }
+
+        .filter-select {
+            padding: 10px 13px;
+            min-width: 150px;
+            border: 1px solid #dce3ec;
+            border-radius: 8px;
+            background: white;
+            outline: none;
+            color: #475569;
+            font-size: 13px;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .subscription-table {
+            width: 100%;
+            min-width: 1150px;
+            border-collapse: collapse;
+        }
+
+        .subscription-table th {
+            background: #f6f8fb;
+            color: #64748b;
+            padding: 14px 15px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            text-align: left;
+            white-space: nowrap;
+            border-bottom: 1px solid #e8edf3;
+        }
+
+        .subscription-table td {
+            padding: 15px;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 13px;
+            color: #475569;
+            white-space: nowrap;
+        }
+
+        .subscription-table tbody tr:hover {
+            background: #fcfcfd;
+        }
+
+        .customer-name {
+            color: #263247;
+            font-weight: 700;
+        }
+
+        .sub-code {
+            color: #e87924;
+            font-weight: 700;
+        }
+
+        .plan-name {
+            font-weight: 600;
+            color: #344054;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: capitalize;
+        }
+
+        .status-active,
+        .status-paid {
+            background: #e7f7ed;
+            color: #21834a;
+        }
+
+        .status-pending {
+            background: #fff5df;
+            color: #a56b08;
+        }
+
+        .status-expired,
+        .status-cancelled,
+        .status-failed,
+        .status-rejected {
+            background: #fff0ed;
+            color: #c43d2f;
+        }
+
+        .status-default {
+            background: #edf1f6;
+            color: #475569;
+        }
+
+        .view-btn {
+            border: none;
+            background: #fff1e6;
+            color: #d96c1b;
+            padding: 8px 11px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .view-btn:hover {
+            background: #ffe3ce;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 45px 15px !important;
+            color: #98a2b3 !important;
+        }
+
+        .empty-message i {
+            display: block;
+            font-size: 32px;
+            margin-bottom: 12px;
+            color: #cbd5e1;
+        }
+
+        .table-footer {
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            color: #8290a3;
+            font-size: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Details modal */
+
+        .sub-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, .55);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 18px;
+        }
+
+        .sub-modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 720px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.2);
+        }
+
+        .modal-header {
+            padding: 20px 23px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #edf0f4;
+        }
+
+        .modal-header h2 {
+            font-size: 19px;
+            margin: 0;
+        }
+
+        .modal-close {
+            border: none;
+            background: #f1f3f6;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .modal-body {
+            padding: 22px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .detail-item {
+            padding: 12px;
+            border: 1px solid #edf0f4;
+            border-radius: 9px;
+            min-width: 0;
+        }
+
+        .detail-item.full {
+            grid-column: 1 / -1;
+        }
+
+        .detail-label {
+            display: block;
+            color: #8290a3;
+            font-size: 11px;
+            margin-bottom: 7px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .detail-value {
+            color: #263247;
+            font-size: 13px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .modal-footer {
+            padding: 15px 22px;
+            border-top: 1px solid #edf0f4;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .close-action {
+            padding: 10px 18px;
+            background: #e87924;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        @media(max-width: 1100px) {
+            .subscription-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 600px) {
+            .subscriptions-page {
+                padding: 14px;
+            }
+
+            .subscription-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .subscription-tools {
+                flex-direction: column;
+            }
+
+            .search-box,
+            .filter-select {
+                width: 100%;
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-item.full {
+                grid-column: auto;
+            }
+        }
+
+        @media print {
+            .subscription-tools,
+            .view-btn,
+            .panel-header button {
+                display: none !important;
+            }
+
+            .subscriptions-page {
+                padding: 0;
+            }
+        }
+        /* =========================================
+   ADMIN LAYOUT FIX
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.main-content {
+    margin-left: 290px !important;
+    width: calc(100% - 290px) !important;
+    min-width: 0;
+    min-height: 100vh;
+    padding: 30px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+/* Keep the sidebar fixed */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 290px;
+    height: 100vh;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+/* =========================================
+   SUBSCRIPTIONS PAGE
+========================================= */
+
+.subscriptions-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+}
+
+/* Page heading */
+.subscriptions-page .page-header {
+    width: 100%;
+    margin-bottom: 28px;
+}
+
+.subscriptions-page .page-header h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #172b4d;
+}
+
+.subscriptions-page .page-header p {
+    margin: 0;
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Statistics cards */
+.subscriptions-page .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+    margin-bottom: 28px;
+}
+
+.subscriptions-page .stat-card {
+    min-width: 0;
+    min-height: 118px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #ffffff;
+    border: 1px solid #e8edf4;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(25, 42, 70, 0.035);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.subscriptions-page .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(25, 42, 70, 0.08);
+}
+
+.subscriptions-page .stat-card h3 {
+    margin: 0 0 10px;
+    color: #718096;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.subscriptions-page .stat-card h2 {
+    margin: 0;
+    color: #172b4d;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.subscriptions-page .stat-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    font-size: 21px;
+}
+
+/* Subscription table container */
+.subscriptions-page .table-card {
+    width: 100%;
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #e8edf4;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(25, 42, 70, 0.035);
+}
+
+.subscriptions-page .table-header {
+    padding: 22px 24px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.subscriptions-page .table-header h2 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    color: #172b4d;
+}
+
+.subscriptions-page .table-header p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+}
+
+/* Search and filters */
+.subscriptions-page .table-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 22px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.subscriptions-page .table-toolbar input,
+.subscriptions-page .table-toolbar select {
+    height: 44px;
+    min-width: 0;
+    padding: 0 14px;
+    border: 1px solid #dce3ed;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #344563;
+    font-size: 13px;
+    outline: none;
+}
+
+.subscriptions-page .table-toolbar input {
+    flex: 1;
+}
+
+.subscriptions-page .table-toolbar input:focus,
+.subscriptions-page .table-toolbar select:focus {
+    border-color: #f47b35;
+    box-shadow: 0 0 0 3px rgba(244, 123, 53, 0.10);
+}
+
+/* Important: scroll the table inside its own container */
+.subscriptions-page .table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.subscriptions-page table {
+    width: 100%;
+    min-width: 1150px;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.subscriptions-page table th {
+    padding: 16px 18px;
+    background: #f7f9fc;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    text-transform: uppercase;
+    border-bottom: 1px solid #e8edf4;
+}
+
+.subscriptions-page table td {
+    padding: 18px;
+    color: #344563;
+    font-size: 13px;
+    border-bottom: 1px solid #edf0f5;
+    vertical-align: middle;
+}
+
+.subscriptions-page table tbody tr:hover {
+    background: #fbfcfe;
+}
+
+.subscriptions-page table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Status badges */
+.subscriptions-page .status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.subscriptions-page .status-pending {
+    background: #fff4df;
+    color: #b7791f;
+}
+
+.subscriptions-page .status-active,
+.subscriptions-page .status-paid {
+    background: #e5f7ed;
+    color: #16804a;
+}
+
+.subscriptions-page .status-cancelled,
+.subscriptions-page .status-failed {
+    background: #ffeded;
+    color: #d43838;
+}
+
+/* View button */
+.subscriptions-page .view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #fff0e6;
+    color: #e66b25;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.subscriptions-page .view-btn:hover {
+    background: #f47b35;
+    color: #ffffff;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1200px) {
+    .subscriptions-page .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: 20px 14px;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .subscriptions-page .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .subscriptions-page .page-header h1 {
+        font-size: 23px;
+    }
+
+    .subscriptions-page .table-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 14px;
+    }
+
+    .subscriptions-page .table-toolbar input,
+    .subscriptions-page .table-toolbar select {
+        width: 100%;
+        flex: none;
+    }
+
+    .subscriptions-page .table-header {
+        padding: 18px 15px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+<div th:replace="~{admin/fragments :: sidebar(${active})}"></div>
+
+<main class="main-content">
+
+    <div th:replace="~{admin/fragments :: topbar('Subscriptions')}"></div>
+
+    <div th:replace="~{admin/fragments :: alerts}"></div>
+
+    <div class="subscriptions-page">
+
+        <div class="subscription-heading">
+            <div>
+                <h1>Subscription Details</h1>
+                <p>Manage customer plans, subscription validity and payment information.</p>
+            </div>
+        </div>
+
+        <!-- SUMMARY CARDS -->
+        <section class="subscription-stats">
+
+            <div class="stat-card">
+                <div>
+                    <span class="stat-label">Total Subscriptions</span>
+                    <strong class="stat-number"
+                            th:text="${totalSubscriptions}">0</strong>
+                </div>
+                <div class="stat-icon">
+                    <i class="fa-solid fa-id-card"></i>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <span class="stat-label">Active Subscriptions</span>
+                    <strong class="stat-number"
+                            th:text="${activeSubscriptions}">0</strong>
+                </div>
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <span class="stat-label">Pending Subscriptions</span>
+                    <strong class="stat-number"
+                            th:text="${pendingSubscriptions}">0</strong>
+                </div>
+                <div class="stat-icon yellow">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <span class="stat-label">Cancelled Subscriptions</span>
+                    <strong class="stat-number"
+                            th:text="${cancelledSubscriptions}">0</strong>
+                </div>
+                <div class="stat-icon red">
+                    <i class="fa-solid fa-ban"></i>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SUBSCRIPTION TABLE -->
+        <section class="subscription-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2>All Subscriptions</h2>
+                    <p>Complete list of customer subscription records.</p>
+                </div>
+            </div>
+
+            <div class="subscription-tools">
+
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text"
+                           id="subscriptionSearch"
+                           placeholder="Search customer, email or subscription code...">
+                </div>
+
+                <select class="filter-select" id="statusFilter">
+                    <option value="">All Subscription Status</option>
+                    <option value="PENDING">Pending</option>
+                    <option value="ACTIVE">Active</option>
+                    <option value="CANCELLED">Cancelled</option>
+                    <option value="EXPIRED">Expired</option>
+                </select>
+
+                <select class="filter-select" id="paymentFilter">
+                    <option value="">All Payment Status</option>
+                    <option value="PENDING">Pending</option>
+                    <option value="PAID">Paid</option>
+                    <option value="FAILED">Failed</option>
+                </select>
+
+            </div>
+
+            <div class="table-container">
+                <table class="subscription-table" id="subscriptionTable">
+
+                    <thead>
+                    <tr>
+                        <th>Subscription Code</th>
+                        <th>Customer</th>
+                        <th>Plan</th>
+                        <th>Duration</th>
+                        <th>Diet</th>
+                        <th>Dining Type</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Total Price</th>
+                        <th>Payment</th>
+                        <th>Subscription</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="sub : ${subscriptions}"
+                        class="subscription-row"
+                        th:attr="
+                            data-search=${sub.subscriptionCode + ' ' + sub.customerName + ' ' + sub.email + ' ' + sub.mobile},
+                            data-status=${sub.subscriptionStatus},
+                            data-payment=${sub.paymentStatus}">
+
+                        <td>
+                            <span class="sub-code"
+                                  th:text="${sub.subscriptionCode}">SUB-001</span>
+                        </td>
+
+                        <td>
+                            <span class="customer-name"
+                                  th:text="${sub.customerName}">Customer</span>
+                            <br>
+                            <small th:text="${sub.email}">email</small>
+                        </td>
+
+                        <td>
+                            <span class="plan-name"
+                                  th:text="${sub.planName}">Plan</span>
+                        </td>
+
+                        <td th:text="${sub.duration}">Monthly</td>
+
+                        <td th:text="${sub.diet}">Veg</td>
+
+                        <td th:text="${sub.diningType}">Home Delivery</td>
+
+                        <td th:text="${sub.startDate != null ? #temporals.format(sub.startDate, 'dd MMM yyyy') : '-'}"></td>
+
+                        <td th:text="${sub.endDate != null ? #temporals.format(sub.endDate, 'dd MMM yyyy') : '-'}"></td>
+
+                        <td class="customer-name"
+                            th:text="${sub.totalPrice != null ? '₹' + #numbers.formatDecimal(sub.totalPrice, 1, 2) : '₹0.00'}">
+                        </td>
+
+                        <td>
+                            <span class="status-badge"
+                                  th:classappend="${sub.paymentStatus != null ? ' status-' + #strings.toLowerCase(sub.paymentStatus) : ' status-default'}"
+                                  th:text="${sub.paymentStatus != null ? sub.paymentStatus : 'PENDING'}">
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="status-badge"
+                                  th:classappend="${sub.subscriptionStatus != null ? ' status-' + #strings.toLowerCase(sub.subscriptionStatus) : ' status-default'}"
+                                  th:text="${sub.subscriptionStatus != null ? sub.subscriptionStatus : 'PENDING'}">
+                            </span>
+                        </td>
+
+                        <td>
+                            <button type="button"
+                                    class="view-btn"
+                                    th:attr="
+                                        data-code=${sub.subscriptionCode},
+                                        data-name=${sub.customerName},
+                                        data-email=${sub.email},
+                                        data-mobile=${sub.mobile},
+                                        data-plan=${sub.planName},
+                                        data-duration=${sub.duration},
+                                        data-diet=${sub.diet},
+                                        data-dining=${sub.diningType},
+                                        data-start=${sub.startDate},
+                                        data-end=${sub.endDate},
+                                        data-address=${sub.deliveryAddress},
+                                        data-notes=${sub.specialNotes},
+                                        data-base=${sub.basePrice},
+                                        data-delivery=${sub.deliveryCharge},
+                                        data-total=${sub.totalPrice},
+                                        data-payment=${sub.paymentStatus},
+                                        data-status=${sub.subscriptionStatus},
+                                        data-created=${sub.createdAt}"
+                                    onclick="showSubscriptionDetails(this)">
+                                <i class="fa-solid fa-eye"></i> View
+                            </button>
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(subscriptions)}">
+                        <td colspan="12" class="empty-message">
+                            <i class="fa-solid fa-folder-open"></i>
+                            No subscription records found.
+                        </td>
+                    </tr>
+
+                    <tr id="noSearchResults" style="display:none;">
+                        <td colspan="12" class="empty-message">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            No matching subscriptions found.
+                        </td>
+                    </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <span id="resultCount"
+                      th:text="'Total records: ' + ${totalSubscriptions}">
+                    Total records: 0
+                </span>
+                <span>Sakshi Mess Admin Portal</span>
+            </div>
+
+        </section>
+
+    </div>
+</main>
+
+<!-- SUBSCRIPTION DETAILS MODAL -->
+<div class="sub-modal" id="subscriptionModal"
+     onclick="closeModalOutside(event)">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2><i class="fa-solid fa-file-invoice"></i> Subscription Details</h2>
+            <button class="modal-close" type="button"
+                    onclick="closeSubscriptionModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="modal-body">
+            <div class="detail-grid">
+
+                <div class="detail-item">
+                    <span class="detail-label">Subscription Code</span>
+                    <span class="detail-value" id="dCode">-</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Customer Name</span>
+                    <span class="detail-value" id="dName">-</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Email</span>
+                    <span class="detail-value" id="dEmail">-</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Mobile</span>
+                    <span class="detail-value" id="dMobile">-</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Plan</span>
+                    <span class="detail-value" id="dPlan">-</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Duration</span>
+                    <span class="detail-value" id="dDuration">-</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Diet</span>
+                    <span class="detail-value" id="dDiet">-</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Dining Type</span>
+                    <span class="detail-value" id="dDining">-</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Start Date</span>
+                    <span class="detail-value" id="dStart">-</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">End Date</span>
+                    <span class="detail-value" id="dEnd">-</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Base Price</span>
+                    <span class="detail-value" id="dBase">-</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Delivery Charge</span>
+                    <span class="detail-value" id="dDelivery">-</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Total Price</span>
+                    <span class="detail-value" id="dTotal">-</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Payment Status</span>
+                    <span class="detail-value" id="dPayment">-</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Subscription Status</span>
+                    <span class="detail-value" id="dStatus">-</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Created Date & Time</span>
+                    <span class="detail-value" id="dCreated">-</span>
+                </div>
+
+                <div class="detail-item full">
+                    <span class="detail-label">Delivery Address</span>
+                    <span class="detail-value" id="dAddress">-</span>
+                </div>
+
+                <div class="detail-item full">
+                    <span class="detail-label">Special Notes</span>
+                    <span class="detail-value" id="dNotes">-</span>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="close-action"
+                    onclick="closeSubscriptionModal()">
+                Close
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const searchInput = document.getElementById("subscriptionSearch");
+    const statusFilter = document.getElementById("statusFilter");
+    const paymentFilter = document.getElementById("paymentFilter");
+
+    function filterSubscriptions() {
+        const search = searchInput.value.toLowerCase().trim();
+        const status = statusFilter.value.toUpperCase();
+        const payment = paymentFilter.value.toUpperCase();
+
+        const rows = document.querySelectorAll(".subscription-row");
+        let visible = 0;
+
+        rows.forEach(row => {
+            const rowSearch = (row.dataset.search || "").toLowerCase();
+            const rowStatus = (row.dataset.status || "").toUpperCase();
+            const rowPayment = (row.dataset.payment || "").toUpperCase();
+
+            const matchesSearch = rowSearch.includes(search);
+            const matchesStatus = !status || rowStatus === status;
+            const matchesPayment = !payment || rowPayment === payment;
+
+            const show = matchesSearch && matchesStatus && matchesPayment;
+
+            row.style.display = show ? "" : "none";
+
+            if (show) visible++;
+        });
+
+        document.getElementById("noSearchResults").style.display =
+            rows.length > 0 && visible === 0 ? "" : "none";
+
+        document.getElementById("resultCount").textContent =
+            "Showing " + visible + " of " + rows.length + " subscriptions";
+    }
+
+    searchInput.addEventListener("input", filterSubscriptions);
+    statusFilter.addEventListener("change", filterSubscriptions);
+    paymentFilter.addEventListener("change", filterSubscriptions);
+
+    function setDetail(id, value) {
+        document.getElementById(id).textContent =
+            value && value !== "null" && value !== "undefined"
+                ? value : "-";
+    }
+
+    function formatDate(value) {
+        if (!value || value === "null") return "-";
+
+        const date = new Date(value + (value.length === 10 ? "T00:00:00" : ""));
+
+        if (isNaN(date.getTime())) return value;
+
+        return date.toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        });
+    }
+
+    function formatDateTime(value) {
+        if (!value || value === "null") return "-";
+
+        const date = new Date(value);
+
+        if (isNaN(date.getTime())) return value;
+
+        return date.toLocaleString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+    }
+
+    function formatMoney(value) {
+        if (!value || value === "null") return "₹0.00";
+
+        const number = Number(value);
+
+        return Number.isNaN(number)
+            ? value
+            : "₹" + number.toFixed(2);
+    }
+
+    function showSubscriptionDetails(button) {
+        const d = button.dataset;
+
+        setDetail("dCode", d.code);
+        setDetail("dName", d.name);
+        setDetail("dEmail", d.email);
+        setDetail("dMobile", d.mobile);
+        setDetail("dPlan", d.plan);
+        setDetail("dDuration", d.duration);
+        setDetail("dDiet", d.diet);
+        setDetail("dDining", d.dining);
+        setDetail("dStart", formatDate(d.start));
+        setDetail("dEnd", formatDate(d.end));
+        setDetail("dBase", formatMoney(d.base));
+        setDetail("dDelivery", formatMoney(d.delivery));
+        setDetail("dTotal", formatMoney(d.total));
+        setDetail("dPayment", d.payment);
+        setDetail("dStatus", d.status);
+        setDetail("dCreated", formatDateTime(d.created));
+        setDetail("dAddress", d.address);
+        setDetail("dNotes", d.notes);
+
+        document.getElementById("subscriptionModal").classList.add("show");
+    }
+
+    function closeSubscriptionModal() {
+        document.getElementById("subscriptionModal").classList.remove("show");
+    }
+
+    function closeModalOutside(event) {
+        if (event.target.id === "subscriptionModal") {
+            closeSubscriptionModal();
+        }
+    }
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            closeSubscriptionModal();
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <title>Checkout | Sakshi Mess</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+   <link rel="stylesheet" th:href="@{/css/checkout.css}">
+
+<!-- Razorpay Checkout -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<!-- Your checkout JavaScript -->
+<script th:src="@{/js/checkout.js}" defer></script>
+</head>
+<body>
+
+<header class="checkout-header">
+    <div class="header-container">
+        <a href="/" class="brand">Sakshi<span>Mess</span></a>
+        <div class="secure-badge">
+            <i class="fa-solid fa-shield-halved"></i> 100% Secure Checkout
+        </div>
+        <a href="/cart" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i> Back to Cart
+        </a>
+    </div>
+</header>
+
+<main class="checkout-container">
+    <div class="page-heading">
+        <span class="eyebrow"><i class="fa-solid fa-lock"></i> FAST & SECURED</span>
+        <h1>Complete Your Order</h1>
+        <p>Just a few details away from enjoying your home-cooked meal.</p>
+    </div>
+
+    <div class="checkout-layout">
+
+        <!-- Left Form Column -->
+        <section class="checkout-form-column">
+
+            <!-- Step 1: Contact Information -->
+            <div class="checkout-card">
+                <div class="card-heading">
+                    <div class="step-number">1</div>
+                    <div>
+                        <h2>Contact Information</h2>
+                        <p>Where can we reach order updates?</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-field full-width">
+                        <label for="fullName">Full Name <span class="required">*</span></label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-user"></i>
+                            <input id="fullName" type="text" placeholder="e.g. Rahul Sharma" autocomplete="name" required>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="phone">Mobile Number <span class="required">*</span></label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-phone"></i>
+                            <input id="phone" type="tel" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" autocomplete="tel" required>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="email">Email Address <span class="optional">(Optional)</span></label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Delivery Address -->
+            <div class="checkout-card">
+                <div class="card-heading">
+                    <div class="step-number">2</div>
+                    <div>
+                        <h2>Delivery Address</h2>
+                        <p>Where should we deliver your hot meals?</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-field full-width">
+                        <label for="address">House / Street Address <span class="required">*</span></label>
+                        <div class="input-with-icon textarea-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <textarea id="address" rows="3" placeholder="Room/Flat No, Building Name, Street, Area" autocomplete="street-address" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="city">City / Town <span class="required">*</span></label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-city"></i>
+                            <input id="city" type="text" placeholder="Enter city" required>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="pincode">PIN Code <span class="required">*</span></label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-map-pin"></i>
+                            <input id="pincode" type="text" placeholder="6-digit PIN code" maxlength="6" inputmode="numeric" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Payment Method -->
+            <div class="checkout-card">
+                <div class="card-heading">
+                    <div class="step-number">3</div>
+                    <div>
+                        <h2>Payment Method</h2>
+                        <p>Select your preferred payment choice.</p>
+                    </div>
+                </div>
+
+                <div class="payment-options">
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="UPI">
+                        <span class="payment-icon"><i class="fa-solid fa-mobile-screen-button"></i></span>
+                        <span class="payment-text">
+                            <strong>Online Payment</strong>
+                            <small>Instant digital transfer</small>
+                        </span>
+                        <div class="radio-indicator"></div>
+                    </label>
+
+                   
+
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="Cash" checked>
+                        <span class="payment-icon"><i class="fa-solid fa-wallet"></i></span>
+                        <span class="payment-text">
+                            <strong>Pay at the Mess</strong>
+                            <small>Cash on delivery / counter collection</small>
+                        </span>
+                        <div class="radio-indicator"></div>
+                    </label>
+                </div>
+
+                
+            </div>
+
+            <p id="checkoutError" class="error-message" role="alert" hidden></p>
+
+            <button id="placeOrderBtn" class="place-order-button" type="button" disabled>
+                <span>Place Secure Order</span>
+                <span class="button-total" id="buttonTotal">₹0.00</span>
+            </button>
+
+            <p class="terms-note">
+                By placing your order, you agree to Sakshi Mess terms of service & quality assurance guidelines.
+            </p>
+        </section>
+
+        <!-- Right Summary Column -->
+        <aside class="checkout-summary">
+            <div class="summary-card">
+                <div class="summary-title">
+                    <div>
+                        <h2>Order Summary</h2>
+                        <p id="itemCount">Loading cart items...</p>
+                    </div>
+                    <a href="/cart">Edit Cart</a>
+                </div>
+
+                <div id="cartLoading" class="cart-message" >
+                    
+                </div>
+
+                <div id="cartItems" class="cart-items"></div>
+
+                <div id="cartError" class="error-message" hidden></div>
+
+                <div class="price-breakdown">
+                    <div class="price-row">
+                        <span>Items Subtotal</span>
+                        <strong id="mealPrice">₹0.00</strong>
+                    </div>
+
+                    <div class="price-row">
+                        <span>Delivery Fee</span>
+                        <strong id="deliveryCharge">₹0.00</strong>
+                    </div>
+
+                    <div class="price-row discount-row">
+                        <span>Mess Discount</span>
+                        <strong id="discount">−₹0.00</strong>
+                    </div>
+
+                    <div class="price-row total-row">
+                        <span>Total Amount</span>
+                        <strong id="totalAmount">₹0.00</strong>
+                    </div>
+                </div>
+
+                <div class="delivery-message">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <p>Free doorstep delivery unlocked on orders of ₹500 or more!</p>
+                </div>
+            </div>
+
+            <div class="help-card">
+                <div class="help-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <div>
+                    <strong>Need assistance?</strong>
+                    <p>Have questions regarding your order or dietary preferences?</p>
+                    <a href="/contact">Contact Support</a>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+</main>
+
+<!-- Order Success Modal Overlay -->
+<div id="orderSuccessModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card">
+        <div class="modal-icon-success">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <h2>Order Placed Successfully!</h2>
+        <p>Thank you for choosing Sakshi Mess. Your fresh home-style food is being prepared.</p>
+        
+        <div class="modal-order-details">
+            <div class="detail-row">
+                <span>Order ID:</span>
+                <strong id="modalOrderId">#SM-8492</strong>
+            </div>
+            <div class="detail-row">
+                <span>Payment Mode:</span>
+                <strong id="modalPaymentMode">Pay at the Mess</strong>
+            </div>
+            <div class="detail-row">
+                <span>Total Amount:</span>
+                <strong id="modalTotalAmount">₹0.00</strong>
+            </div>
+        </div>
+
+        <button type="button" class="modal-home-btn" onclick="window.location.href='/'">
+            Back to Home
+        </button>
+    </div>
+</div>
+<footer class="checkout-footer">
+    <p>© 2026 Sakshi Mess. Crafted with care for true home-style food lovers.</p>
+</footer>
+
+</body>
+</html>

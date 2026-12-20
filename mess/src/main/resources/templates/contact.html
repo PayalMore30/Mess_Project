@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	
+    <title>SakshiMess | Contact Us</title>
+
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <!-- CSS Files -->
+    <link rel="stylesheet"
+          th:href="@{/CSS/navbar.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/CSS/contact.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/CSS/footer.css}">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================
+     NAVBAR
+===================================== -->
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+
+
+<!-- =====================================
+     CONTACT HERO
+===================================== -->
+
+<section class="contact-hero">
+
+    <div class="contact-hero-overlay">
+
+        <div class="contact-hero-content">
+
+            <span class="contact-tag">
+
+                <i class="fa-solid fa-comments"></i>
+
+                GET IN TOUCH
+
+            </span>
+
+
+            <h1>
+
+                We'd Love To
+                <span>Hear From You</span>
+
+            </h1>
+
+
+            <p>
+
+                Have a question about our meals,
+                meal plans or orders? Our MealMate
+                team is always ready to help you.
+
+            </p>
+
+
+            <div class="breadcrumb">
+
+                <a th:href="@{/}">
+
+                    Home
+
+                </a>
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+                <span>
+
+                    Contact Us
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================
+     CONTACT INFORMATION
+===================================== -->
+
+<section class="contact-info-section">
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+            <span>CONTACT INFORMATION</span>
+
+            <h2>How Can We Help You?</h2>
+
+            <p>
+
+                Reach out to us through any of the
+                following options.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="contact-info-grid">
+
+
+            <!-- Location -->
+            <div class="contact-info-card">
+
+                <div class="contact-icon">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                </div>
+
+
+                <h3>Visit Our Mess</h3>
+
+                <p>
+
+                    Satara, Maharashtra,
+                    India
+
+                </p>
+
+                <span>
+
+                    Visit us for fresh homemade meals.
+
+                </span>
+
+            </div>
+
+
+
+            <!-- Phone -->
+            <div class="contact-info-card">
+
+                <div class="contact-icon">
+
+                    <i class="fa-solid fa-phone"></i>
+
+                </div>
+
+
+                <h3>Call Us</h3>
+
+                <p>
+
+                    +91 98810 29254
+
+                </p>
+
+                <span>
+
+                    Available from 8:00 AM to 10:00 PM
+
+                </span>
+
+            </div>
+
+
+
+            <!-- Email -->
+            <div class="contact-info-card">
+
+                <div class="contact-icon">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                </div>
+
+
+                <h3>Email Us</h3>
+
+                <p>
+
+                    support@SakshiMess.com
+
+                </p>
+
+                <span>
+
+                    We usually reply within 24 hours.
+
+                </span>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================
+     CONTACT FORM
+===================================== -->
+
+<section class="contact-form-section">
+
+    <div class="container">
+
+        <div class="contact-wrapper">
+
+
+            <!-- Left Side -->
+            <div class="contact-left">
+
+
+                <span class="small-heading">
+
+                    SEND US A MESSAGE
+
+                </span>
+
+
+                <h2>
+
+                    Tell Us How
+                    We Can Help
+
+                </h2>
+
+
+                <p>
+
+                    Whether you have a question about
+                    today's menu, meal plans, delivery,
+                    orders or anything else, send us
+                    a message.
+
+                </p>
+
+
+
+                <!-- Quick Points -->
+
+                <div class="contact-points">
+
+
+                    <div class="contact-point">
+
+                        <div>
+
+                            <i class="fa-solid fa-bowl-food"></i>
+
+                        </div>
+
+                        <p>
+
+                            Questions about our meals
+                            and menu
+
+                        </p>
+
+                    </div>
+
+
+
+                    <div class="contact-point">
+
+                        <div>
+
+                            <i class="fa-solid fa-calendar-check"></i>
+
+                        </div>
+
+                        <p>
+
+                            Help with monthly
+                            meal plans
+
+                        </p>
+
+                    </div>
+
+
+
+                    <div class="contact-point">
+
+                        <div>
+
+                            <i class="fa-solid fa-cart-shopping"></i>
+
+                        </div>
+
+                        <p>
+
+                            Support regarding your
+                            orders
+
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Contact Form -->
+
+            <div class="contact-form-box">
+
+
+                <form id="contactForm">
+
+
+                    <!-- Name -->
+
+                    <div class="form-group">
+
+                        <label for="name">
+
+                            Full Name
+
+                        </label>
+
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-user"></i>
+
+                            <input
+                                type="text"
+                                id="name"
+                                placeholder="Enter your full name"
+                            >
+
+                        </div>
+
+
+                        <small class="error-message"
+                               id="nameError">
+
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- Email -->
+
+                    <div class="form-group">
+
+                        <label for="email">
+
+                            Email Address
+
+                        </label>
+
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="Enter your email"
+                            >
+
+                        </div>
+
+
+                        <small class="error-message"
+                               id="emailError">
+
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- Phone -->
+
+                    <div class="form-group">
+
+                        <label for="phone">
+
+                            Mobile Number
+
+                        </label>
+
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-phone"></i>
+
+                            <input
+                                type="text"
+                                id="phone"
+                                maxlength="10"
+                                placeholder="Enter 10 digit mobile number"
+                            >
+
+                        </div>
+
+
+                        <small class="error-message"
+                               id="phoneError">
+
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- Subject -->
+
+                    <div class="form-group">
+
+                        <label for="subject">
+
+                            Subject
+
+                        </label>
+
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-tag"></i>
+
+                            <input
+                                type="text"
+                                id="subject"
+                                placeholder="What is your message about?"
+                            >
+
+                        </div>
+
+
+                        <small class="error-message"
+                               id="subjectError">
+
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- Message -->
+
+                    <div class="form-group">
+
+                        <label for="message">
+
+                            Your Message
+
+                        </label>
+
+
+                        <textarea
+                            id="message"
+                            rows="5"
+                            placeholder="Write your message here..."
+                        ></textarea>
+
+
+                        <small class="error-message"
+                               id="messageError">
+
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- Submit Button -->
+
+                    <button
+                        type="submit"
+                        class="send-message-btn">
+
+                        <span>
+
+                            Send Message
+
+                        </span>
+
+                        <i class="fa-solid fa-paper-plane"></i>
+
+                    </button>
+
+
+                    <!-- Success Message -->
+
+                    <div
+                        class="success-message"
+                        id="successMessage">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        Thank you! Your message has been sent successfully.
+
+                    </div>
+
+
+                </form>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================
+     OPENING HOURS
+===================================== -->
+
+<section class="hours-section">
+
+    <div class="container">
+
+
+        <div class="hours-wrapper">
+
+
+            <div class="hours-image">
+
+                <img
+                    src="https://images.pexels.com/photos/5775684/pexels-photo-5775684.jpeg"
+                    alt="Fresh Homemade Food"
+                >
+
+            </div>
+
+
+
+            <div class="hours-content">
+
+
+                <span>
+
+                    WHEN WE ARE OPEN
+
+                </span>
+
+
+                <h2>
+
+                    Sakshi Mess Opening Hours
+
+                </h2>
+
+
+                <p>
+
+                    We prepare fresh meals every day
+                    and are available to assist you
+                    during the following hours.
+
+                </p>
+
+
+
+                <div class="hours-list">
+
+
+                    <div class="hour-row">
+
+                        <span>
+
+                            Monday - Friday
+
+                        </span>
+
+                        <strong>
+
+                            8:00 AM - 10:00 PM
+
+                        </strong>
+
+                    </div>
+
+
+
+                    <div class="hour-row">
+
+                        <span>
+
+                            Saturday
+
+                        </span>
+
+                        <strong>
+
+                            8:00 AM - 9:00 PM
+
+                        </strong>
+
+                    </div>
+
+
+
+                    <div class="hour-row">
+
+                        <span>
+
+                            Sunday
+
+                        </span>
+
+                        <strong>
+
+                            9:00 AM - 8:00 PM
+
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="hours-note">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <p>
+
+                        Meal availability may vary
+                        depending on the daily menu.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================
+     FAQ SECTION
+===================================== -->
+
+<section class="faq-section">
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+            <span>FREQUENTLY ASKED QUESTIONS</span>
+
+            <h2>Have Questions?</h2>
+
+            <p>
+
+                Find answers to some common questions
+                about Sakshi Mess.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="faq-container">
+
+
+            <!-- FAQ 1 -->
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    <span>
+
+                        How can I order food from Sakshi Mess?
+
+                    </span>
+
+                    <i class="fa-solid fa-plus"></i>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    <p>
+
+                        Simply create an account, browse
+                        our menu, select your favorite
+                        food items, add them to your cart
+                        and place your order.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FAQ 2 -->
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    <span>
+
+                        Can I choose a monthly meal plan?
+
+                    </span>
+
+                    <i class="fa-solid fa-plus"></i>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    <p>
+
+                        Yes. Sakshi Mess provides different
+                        meal plans designed for regular
+                        customers, families and students.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FAQ 3 -->
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    <span>
+
+                        Is the food freshly prepared?
+
+                    </span>
+
+                    <i class="fa-solid fa-plus"></i>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    <p>
+
+                        Yes. Our meals are prepared
+                        fresh every day using quality
+                        and hygienic ingredients.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FAQ 4 -->
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    <span>
+
+                        Can I cancel my order?
+
+                    </span>
+
+                    <i class="fa-solid fa-plus"></i>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    <p>
+
+                        You can contact our support team
+                        for assistance regarding order
+                        cancellation.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================
+     MAP SECTION
+===================================== -->
+
+<section class="map-section">
+
+    <div class="map-header">
+
+        <span>FIND US</span>
+
+        <h2>Visit Sakshi Mess</h2>
+
+        <p>
+
+            Visit our mess and enjoy fresh,
+            delicious homemade-style food.
+
+        </p>
+
+    </div>
+
+
+    <div class="map-container">
+
+       <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3801.2697823736517!2d74.02484717421662!3d17.684711194173776!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc23952c416f487%3A0xd36be7ed5974005d!2sSakshi%20Mess!5e0!3m2!1sen!2sin!4v1787728147767!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+
+</section>
+
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+
+
+<!-- JavaScript -->
+
+<script th:src="@{/JS/contact.js}"></script>
+
+<script th:src="@{/JS/navbar.js}"></script>
+
+
+</body>
+
+</html>

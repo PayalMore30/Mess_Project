@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="_csrf" th:content="${_csrf.token}">
+<meta name="_csrf_header" th:content="${_csrf.headerName}">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <title>Subscription Confirmation | MealMate</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 30px;
+        }
+
+        .confirmation-card {
+            width: 100%;
+            max-width: 600px;
+
+            background: white;
+
+            border-radius: 22px;
+
+            padding: 40px;
+
+            text-align: center;
+
+            box-shadow: 0 15px 50px rgba(0,0,0,0.08);
+        }
+
+        .success-icon {
+            width: 75px;
+            height: 75px;
+
+            margin: auto auto 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #dcfce7;
+
+            color: #16a34a;
+
+            font-size: 32px;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #1e293b;
+
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+
+            margin-bottom: 30px;
+        }
+
+        .details-box {
+            text-align: left;
+
+            background: #f8fafc;
+
+            border-radius: 15px;
+
+            padding: 20px;
+
+            margin-bottom: 25px;
+        }
+
+        .detail-row {
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            padding: 12px 0;
+
+            border-bottom: 1px solid #e2e8f0;
+
+            font-size: 14px;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: #64748b;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: #1e293b;
+
+            text-align: right;
+        }
+
+        .total {
+            font-size: 20px;
+
+            color: #f97316;
+
+            font-weight: 800;
+        }
+
+        .home-btn {
+            display: inline-block;
+
+            padding: 13px 28px;
+
+            background: #f97316;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 10px;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+        }
+
+        .home-btn:hover {
+            background: #ea580c;
+        }
+
+        @media(max-width: 500px) {
+
+            .confirmation-card {
+                padding: 30px 20px;
+            }
+
+            .detail-row {
+                flex-direction: column;
+
+                gap: 5px;
+            }
+
+            .detail-value {
+                text-align: left;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="confirmation-card">
+
+    <div class="success-icon">
+        <i class="fa-solid fa-check"></i>
+    </div>
+
+   <h1>Subscription Request Received!</h1>
+
+    <p class="subtitle">
+        Please review your subscription details before payment.
+    </p>
+
+
+    <div class="details-box">
+
+        <div class="detail-row">
+            <span class="detail-label">Selected Plan</span>
+
+            <span class="detail-value"
+                  th:text="${planName}">
+                Lunch + Dinner
+            </span>
+        </div>
+
+
+        <div class="detail-row">
+            <span class="detail-label">Duration</span>
+
+            <span class="detail-value"
+                  th:text="${duration}">
+            </span>
+        </div>
+
+
+        <div class="detail-row">
+            <span class="detail-label">Diet Preference</span>
+
+            <span class="detail-value"
+                  th:text="${diet}">
+            </span>
+        </div>
+
+
+        <div class="detail-row">
+            <span class="detail-label">Dining Type</span>
+
+            <span class="detail-value"
+                  th:text="${diningType}">
+            </span>
+        </div>
+
+
+        <div class="detail-row">
+            <span class="detail-label">Start Date</span>
+
+            <span class="detail-value"
+                  th:text="${startDate}">
+            </span>
+        </div>
+
+
+        <div class="detail-row"
+             th:if="${diningType == 'Home Delivery'}">
+
+            <span class="detail-label">Delivery Address</span>
+
+            <span class="detail-value"
+                  th:text="${deliveryAddress}">
+            </span>
+        </div>
+
+
+        <div class="detail-row"
+             th:if="${specialNotes != null && !specialNotes.isEmpty()}">
+
+            <span class="detail-label">Special Preference</span>
+
+            <span class="detail-value"
+                  th:text="${specialNotes}">
+            </span>
+        </div>
+
+
+        <div class="detail-row">
+
+            <span class="detail-label">
+                Total Amount
+            </span>
+
+            <span class="detail-value total">
+                ₹<span th:text="${totalPrice}"></span>
+            </span>
+
+        </div>
+
+    </div>
+    <!-- Subscription ID -->
+<div class="detail-row">
+    <span class="detail-label">Subscription ID</span>
+    <span class="detail-value"
+          th:text="${subscriptionCode}">
+    </span>
+</div>
+
+<!-- Customer Name -->
+<div class="detail-row">
+    <span class="detail-label">Customer Name</span>
+    <span class="detail-value"
+          th:text="${customerName}">
+    </span>
+</div>
+
+<!-- End Date -->
+<div class="detail-row">
+    <span class="detail-label">End Date</span>
+    <span class="detail-value"
+          th:text="${endDate}">
+    </span>
+</div>
+
+
+
+<!-- Base Price -->
+<div class="detail-row">
+    <span class="detail-label">Plan Price</span>
+    <span class="detail-value">
+        ₹<span th:text="${basePrice}"></span>
+    </span>
+</div>
+
+<!-- Delivery Charge -->
+<div class="detail-row"
+     th:if="${diningType == 'Home Delivery'}">
+
+    <span class="detail-label">Delivery Charge</span>
+
+    <span class="detail-value">
+        ₹<span th:text="${deliveryCharge}"></span>
+    </span>
+</div>
+
+<!-- Payment Status -->
+<div class="detail-row">
+    <span class="detail-label">Payment Status</span>
+    <span class="detail-value"
+          th:text="${paymentStatus}">
+    </span>
+</div>
+
+<!-- Subscription Status -->
+<div class="detail-row">
+    <span class="detail-label">Subscription Status</span>
+    <span class="detail-value"
+          th:text="${subscriptionStatus}">
+    </span>
+</div>
+
+
+   <!-- Demo Payment Form -->
+
+<form th:action="@{/subscribe/demo-payment/process}" method="post">
+
+    <input type="hidden"
+           name="subscriptionCode"
+           th:value="${subscription.subscriptionCode}">
+
+    <button type="button"
+        id="razorpayPayButton"
+        class="btn btn-primary"
+            style="border: none;
+                   cursor: pointer;
+                   width: 100%;
+                   font-family: inherit;
+                   font-size: 15px;">
+
+        <i class="fa-solid fa-credit-card"></i>
+        Pay Now
+
+    </button>
+
+</form>
+
+<a th:href="@{/plans}" class="home-btn"
+   style="background: #64748b;">
+
+    <i class="fa-solid fa-arrow-left"></i>
+    Back to Plans
+
+</a>
+
+<p style="margin-top: 15px;
+          font-size: 12px;
+          color: #64748b;">
+
+    Demo mode: No real payment will be deducted.
+
+</p>
+</div>
+
+<script th:inline="javascript">
+
+    const subscriptionCode = /*[[${subscription.subscriptionCode}]]*/ "";
+
+    document.getElementById("razorpayPayButton")
+        .addEventListener("click", async function () {
+
+        const button = this;
+        button.disabled = true;
+        button.innerText = "Processing...";
+
+        try {
+            const csrfToken = document.querySelector(
+                'meta[name="_csrf"]'
+            ).content;
+
+            const csrfHeader = document.querySelector(
+                'meta[name="_csrf_header"]'
+            ).content;
+
+            // Create Razorpay order on backend.
+            const orderResponse = await fetch(
+                "/subscribe/razorpay/create-order?subscriptionCode="
+                    + encodeURIComponent(subscriptionCode),
+                {
+                    method: "POST",
+                    headers: {
+                        [csrfHeader]: csrfToken
+                    }
+                }
+            );
+
+            const orderData = await orderResponse.json();
+
+            if (!orderResponse.ok) {
+                throw new Error(orderData.error || "Unable to create order.");
+            }
+
+            const options = {
+                key: orderData.key,
+                amount: orderData.amount,
+                currency: orderData.currency,
+
+                name: "Sakshi Mess",
+                description: "Mess Subscription Payment",
+
+                order_id: orderData.orderId,
+
+                prefill: {
+                    name: orderData.customerName,
+                    email: orderData.customerEmail,
+                    contact: orderData.customerMobile
+                },
+
+                theme: {
+                    color: "#198754"
+                },
+
+                handler: async function (response) {
+
+                    const verifyResponse = await fetch(
+                        "/subscribe/razorpay/verify?subscriptionCode="
+                            + encodeURIComponent(subscriptionCode),
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type": "application/json",
+                                [csrfHeader]: csrfToken
+                            },
+
+                            body: JSON.stringify({
+                                razorpay_order_id:
+                                    response.razorpay_order_id,
+
+                                razorpay_payment_id:
+                                    response.razorpay_payment_id,
+
+                                razorpay_signature:
+                                    response.razorpay_signature
+                            })
+                        }
+                    );
+
+                    const verifyData = await verifyResponse.json();
+
+                    if (verifyResponse.ok && verifyData.success) {
+
+                        window.location.href =
+                            "/subscribe/payment/success?subscriptionCode="
+                            + encodeURIComponent(subscriptionCode);
+
+                    } else {
+                        alert(
+                            verifyData.error
+                            || "Payment verification failed."
+                        );
+                    }
+                },
+
+                modal: {
+                    ondismiss: function () {
+                        button.disabled = false;
+                        button.innerText = "Pay Now";
+                    }
+                }
+            };
+
+            const razorpay = new Razorpay(options);
+
+            razorpay.on("payment.failed", function (response) {
+                alert(
+                    response.error.description
+                    || "Payment failed. Please try again."
+                );
+
+                button.disabled = false;
+                button.innerText = "Pay Now";
+            });
+
+            razorpay.open();
+
+        } catch (error) {
+            alert(error.message || "Unable to start payment.");
+
+            button.disabled = false;
+            button.innerText = "Pay Now";
+        }
+    });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,898 @@
+@charset "UTF-8";/* =========================================================
+   MEALMATE REGISTRATION PAGE
+   register.css
+========================================================= */
+
+
+/* =========================================================
+   1. GLOBAL SETTINGS
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f8f8f8;
+    color: #333;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   2. NAVBAR
+========================================================= */
+
+.navbar {
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #eeeeee;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    min-height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* Logo */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #222;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.logo > span > span {
+    color: #e67e22;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e67e22;
+    color: #ffffff;
+
+    border-radius: 10px;
+}
+
+
+/* Navigation */
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-menu a {
+    color: #444;
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: 0.3s;
+}
+
+.nav-menu a:hover {
+    color: #e67e22;
+}
+
+
+/* Login */
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+}
+
+.login-btn {
+    padding: 10px 22px;
+
+    border: 1px solid #e67e22;
+    border-radius: 7px;
+
+    color: #e67e22;
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: #e67e22;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   3. REGISTRATION SECTION
+========================================================= */
+
+.register-section {
+    min-height: calc(100vh - 75px);
+
+    padding: 60px 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff8f1,
+            #ffffff
+        );
+}
+
+.register-container {
+    width: 90%;
+    max-width: 1100px;
+
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+
+    gap: 50px;
+
+    align-items: center;
+}
+
+
+/* =========================================================
+   4. LEFT INFORMATION
+========================================================= */
+
+.register-info {
+    padding: 20px;
+}
+
+.info-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e67e22;
+    color: #ffffff;
+
+    border-radius: 15px;
+
+    font-size: 27px;
+
+    margin-bottom: 25px;
+}
+
+.register-info h1 {
+    font-size: 38px;
+    line-height: 1.2;
+
+    color: #222;
+
+    margin-bottom: 20px;
+}
+
+.register-info h1 span {
+    color: #e67e22;
+}
+
+.register-info > p {
+    color: #666;
+    font-size: 15px;
+
+    margin-bottom: 35px;
+
+    max-width: 480px;
+}
+
+
+/* Benefits */
+
+.benefit {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 15px;
+
+    margin-bottom: 24px;
+}
+
+.benefit-icon {
+    min-width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fff0e2;
+    color: #e67e22;
+
+    border-radius: 10px;
+}
+
+.benefit h3 {
+    color: #333;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    margin-bottom: 3px;
+}
+
+.benefit p {
+    color: #777;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   5. REGISTRATION CARD
+========================================================= */
+
+.register-card {
+    background: #ffffff;
+
+    padding: 40px;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.08);
+
+    border: 1px solid #eeeeee;
+}
+
+
+/* Form heading */
+
+.form-heading {
+    margin-bottom: 25px;
+}
+
+.form-heading h2 {
+    color: #222;
+
+    font-size: 27px;
+
+    margin-bottom: 5px;
+}
+
+.form-heading p {
+    color: #777;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   6. SUCCESS / ERROR MESSAGE
+========================================================= */
+
+.success-message {
+    background: #eaf8ef;
+    color: #218838;
+
+    border: 1px solid #bde5c8;
+
+    padding: 12px 15px;
+
+    border-radius: 7px;
+
+    font-size: 13px;
+
+    margin-bottom: 20px;
+}
+
+.error-message {
+    background: #fff0f0;
+    color: #dc3545;
+
+    border: 1px solid #f2b8b8;
+
+    padding: 12px 15px;
+
+    border-radius: 7px;
+
+    font-size: 13px;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   7. FORM
+========================================================= */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+
+    color: #333;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    margin-bottom: 7px;
+}
+
+.form-group label i {
+    color: #e67e22;
+
+    margin-right: 5px;
+}
+
+
+/* Inputs */
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+
+    padding: 12px 14px;
+
+    background: #ffffff;
+
+    border: 1px solid #dddddd;
+
+    border-radius: 7px;
+
+    color: #333;
+
+    font-size: 13px;
+
+    outline: none;
+
+    transition: 0.3s;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #e67e22;
+
+    box-shadow:
+        0 0 0 3px rgba(230, 126, 34, 0.10);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #aaa;
+}
+
+
+/* Two-column rows */
+
+.form-row {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+}
+
+
+/* =========================================================
+   8. PASSWORD
+========================================================= */
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 45px;
+}
+
+.password-toggle {
+    position: absolute;
+
+    right: 12px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    border: none;
+
+    background: transparent;
+
+    color: #777;
+
+    font-size: 15px;
+}
+
+.password-toggle:hover {
+    color: #e67e22;
+}
+
+
+/* =========================================================
+   9. GENDER
+========================================================= */
+
+.gender-options {
+    display: flex;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+}
+
+.gender-option {
+    margin: 0 !important;
+
+    cursor: pointer;
+}
+
+.gender-option input {
+    display: none;
+}
+
+.gender-option span {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 9px 14px;
+
+    border: 1px solid #dddddd;
+
+    border-radius: 7px;
+
+    color: #666;
+
+    font-size: 12px;
+
+    transition: 0.3s;
+}
+
+.gender-option span i {
+    color: #e67e22;
+}
+
+.gender-option input:checked + span {
+    background: #fff1e5;
+
+    border-color: #e67e22;
+
+    color: #e67e22;
+}
+
+
+/* =========================================================
+   10. TERMS
+========================================================= */
+
+.terms {
+    margin: 5px 0 20px;
+}
+
+.terms label {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 8px;
+
+    color: #777;
+
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+.terms input {
+    margin-top: 4px;
+
+    accent-color: #e67e22;
+}
+
+.terms a {
+    color: #e67e22;
+
+    font-weight: 500;
+}
+
+.terms a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   11. REGISTER BUTTON
+========================================================= */
+
+.register-button {
+    width: 100%;
+
+    padding: 13px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: #e67e22;
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.register-button:hover {
+    background: #cf6d17;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 7px 18px rgba(230, 126, 34, 0.25);
+}
+
+.register-button i {
+    margin-right: 7px;
+}
+
+
+/* =========================================================
+   12. LOGIN LINK
+========================================================= */
+
+.login-link {
+    text-align: center;
+
+    color: #777;
+
+    font-size: 13px;
+
+    margin-top: 20px;
+}
+
+.login-link a {
+    color: #e67e22;
+
+    font-weight: 600;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   13. FOOTER
+========================================================= */
+
+.footer {
+    background: #222;
+
+    color: #ffffff;
+
+    padding: 45px 20px 0;
+}
+
+.footer-container {
+    width: 90%;
+    max-width: 1100px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        1.5fr
+        1fr
+        1.3fr;
+
+    gap: 50px;
+
+    padding-bottom: 35px;
+}
+
+
+/* Footer Logo */
+
+.footer-logo {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    color: #ffffff;
+
+    font-size: 21px;
+    font-weight: 700;
+
+    margin-bottom: 15px;
+}
+
+.footer-logo i {
+    color: #e67e22;
+}
+
+.footer-brand p {
+    color: #aaa;
+
+    font-size: 13px;
+
+    max-width: 300px;
+}
+
+
+/* Footer headings */
+
+.footer h3 {
+    font-size: 15px;
+
+    margin-bottom: 18px;
+
+    color: #ffffff;
+}
+
+
+/* Footer links */
+
+.footer-links {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+}
+
+.footer-links a {
+    color: #aaa;
+
+    font-size: 13px;
+
+    margin-bottom: 9px;
+
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #e67e22;
+
+    padding-left: 3px;
+}
+
+
+/* Footer contact */
+
+.footer-contact p {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    color: #aaa;
+
+    font-size: 13px;
+
+    margin-bottom: 10px;
+}
+
+.footer-contact i {
+    color: #e67e22;
+
+    margin-top: 4px;
+}
+
+
+/* Footer bottom */
+
+.footer-bottom {
+    width: 90%;
+    max-width: 1100px;
+
+    margin: auto;
+
+    padding: 18px 0;
+
+    border-top: 1px solid #3a3a3a;
+
+    text-align: center;
+
+    color: #888;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   14. RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .nav-menu {
+        gap: 15px;
+    }
+
+    .register-container {
+        grid-template-columns: 1fr;
+
+        max-width: 650px;
+
+        gap: 30px;
+    }
+
+    .register-info {
+        text-align: center;
+    }
+
+    .info-icon {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .register-info > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .benefit {
+        text-align: left;
+
+        max-width: 450px;
+
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .nav-container {
+        min-height: 65px;
+    }
+
+    .nav-menu {
+        display: none;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .logo-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .register-section {
+        padding: 35px 15px;
+    }
+
+    .register-container {
+        width: 100%;
+    }
+
+    .register-info h1 {
+        font-size: 30px;
+    }
+
+    .register-card {
+        padding: 25px 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .gender-options {
+        flex-direction: column;
+    }
+
+    .gender-option span {
+        width: 100%;
+
+        justify-content: center;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+    }
+
+}
+
+
+@media (max-width: 400px) {
+
+    .register-card {
+        padding: 20px 15px;
+    }
+
+    .form-heading h2 {
+        font-size: 23px;
+    }
+
+    .register-info h1 {
+        font-size: 27px;
+    }
+
+}
+.input-error {
+    border-color: #dc3545 !important;
+    background: #fff8f8;
+}
+
+.field-error {
+    display: block;
+    color: #dc3545;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.password-match {
+    display: block;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.password-match.success {
+    color: #198754;
+}
+
+.password-match.error {
+    color: #dc3545;
+}

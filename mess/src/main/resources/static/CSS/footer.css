@@ -1,0 +1,374 @@
+/* =====================================================
+   MEALMATE - FOOTER CSS
+===================================================== */
+
+
+/* Main Footer */
+
+.footer {
+
+    width: 100%;
+
+    background: #222;
+
+    color: #ffffff;
+
+    padding: 65px 5% 0;
+}
+
+
+/* =====================================================
+   FOOTER GRID
+===================================================== */
+
+.footer-grid {
+
+    width: 100%;
+    max-width: 1200px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        2fr 1fr 1fr 1.5fr;
+
+    gap: 50px;
+
+    padding-bottom: 50px;
+}
+
+
+/* =====================================================
+   FOOTER ABOUT
+===================================================== */
+
+.footer-about {
+
+    max-width: 350px;
+}
+
+
+/* Footer Logo */
+
+.footer-logo {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    text-decoration: none;
+
+    color: #ffffff;
+
+    font-size: 25px;
+
+    font-weight: 700;
+
+    margin-bottom: 18px;
+}
+
+
+.footer-logo i {
+
+    color: #ff6b35;
+
+    font-size: 25px;
+}
+
+
+.footer-about p {
+
+    color: #aaa;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    margin-bottom: 25px;
+}
+
+
+/* =====================================================
+   SOCIAL LINKS
+===================================================== */
+
+.social-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.social-links a {
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #333;
+
+    color: #ffffff;
+
+    border-radius: 50%;
+
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+
+.social-links a:hover {
+
+    background: #ff6b35;
+
+    transform: translateY(-3px);
+}
+
+
+/* =====================================================
+   FOOTER HEADINGS
+===================================================== */
+
+.footer-grid > div:not(.footer-about) h3 {
+
+    color: #ffffff;
+
+    font-size: 17px;
+
+    margin-bottom: 22px;
+
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   FOOTER LINKS
+===================================================== */
+
+.footer-grid > div:not(.footer-about) > a {
+
+    display: block;
+
+    color: #aaa;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    margin-bottom: 13px;
+
+    transition: all 0.3s ease;
+}
+
+
+.footer-grid > div:not(.footer-about) > a:hover {
+
+    color: #ff6b35;
+
+    padding-left: 5px;
+}
+
+
+/* =====================================================
+   CONTACT INFORMATION
+===================================================== */
+
+.footer-grid > div:last-child p {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    color: #aaa;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    margin-bottom: 14px;
+}
+
+
+.footer-grid > div:last-child p i {
+
+    color: #ff6b35;
+
+    margin-top: 4px;
+
+    min-width: 16px;
+}
+
+
+/* =====================================================
+   FOOTER BOTTOM
+===================================================== */
+
+.footer-bottom {
+
+    width: 100%;
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding: 22px 0;
+
+    border-top: 1px solid #3a3a3a;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+
+.footer-bottom p {
+
+    color: #888;
+
+    font-size: 13px;
+}
+
+
+/* Bottom Links */
+
+.footer-bottom-links {
+
+    display: flex;
+
+    gap: 20px;
+}
+
+
+.footer-bottom-links a {
+
+    color: #888;
+
+    font-size: 13px;
+
+    text-decoration: none;
+
+    transition: 0.3s;
+}
+
+
+.footer-bottom-links a:hover {
+
+    color: #ff6b35;
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 992px) {
+
+    .footer {
+
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+
+    .footer-grid {
+
+        grid-template-columns:
+            1.5fr 1fr 1fr;
+
+        gap: 35px;
+    }
+
+
+    .footer-about {
+
+        grid-column: span 3;
+
+        max-width: 600px;
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .footer {
+
+        padding-top: 45px;
+    }
+
+
+    .footer-grid {
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 35px;
+    }
+
+
+    .footer-about {
+
+        grid-column: span 2;
+    }
+
+
+    .footer-bottom {
+
+        flex-direction: column;
+
+        text-align: center;
+
+        padding: 20px 0;
+    }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 480px) {
+
+    .footer-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+    }
+
+
+    .footer-about {
+
+        grid-column: span 1;
+    }
+
+
+    .footer-bottom-links {
+
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+}

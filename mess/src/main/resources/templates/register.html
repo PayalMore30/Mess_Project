@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SakshiMess | Create Account</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Registration CSS -->
+    <link rel="stylesheet" th:href="@{/css/register.css}">
+
+	<link rel="stylesheet"
+          th:href="@{/CSS/footer.css}">
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <!-- Logo -->
+        <a th:href="@{/}" class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+
+            <span>Sakshi<span>Mess</span></span>
+
+        </a>
+
+
+        <!-- Navigation -->
+        <nav class="nav-menu">
+
+            <a th:href="@{/}">
+                Home
+            </a>
+
+            <a th:href="@{/menu}">
+                Menu
+            </a>
+
+            <a th:href="@{/plans}">
+                Meal Plans
+            </a>
+
+            <a th:href="@{/about}">
+                About Us
+            </a>
+
+            <a th:href="@{/contact}">
+                Contact
+            </a>
+
+        </nav>
+
+
+        <!-- Actions -->
+        <div class="nav-actions">
+
+            <a th:href="@{/login}" class="login-btn">
+                Login
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     REGISTRATION SECTION
+===================================================== -->
+
+<section class="register-section">
+
+    <div class="register-container">
+
+
+        <!-- LEFT SIDE -->
+        <div class="register-info">
+
+            <div class="info-icon">
+
+                <i class="fa-solid fa-bowl-food"></i>
+
+            </div>
+
+
+            <h1>
+                Welcome to
+                <span>SakshiMess</span>
+            </h1>
+
+
+            <p>
+                Create your account and enjoy fresh,
+                hygienic and delicious homemade-style
+                meals from your trusted private mess.
+            </p>
+
+
+            <!-- Benefits -->
+
+            <div class="benefit">
+
+                <div class="benefit-icon">
+
+                    <i class="fa-solid fa-utensils"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>Fresh Homemade Meals</h3>
+
+                    <p>
+                        Enjoy freshly prepared meals every day.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="benefit">
+
+                <div class="benefit-icon">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>Easy Online Ordering</h3>
+
+                    <p>
+                        Order your favorite food from anywhere.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="benefit">
+
+                <div class="benefit-icon">
+
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>Affordable Prices</h3>
+
+                    <p>
+                        Get delicious meals at reasonable prices.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RIGHT SIDE -->
+        <div class="register-card">
+
+
+            <!-- Heading -->
+
+            <div class="form-heading">
+
+                <h2>Create Your Account</h2>
+
+                <p>
+                    Register now to start ordering your meals.
+                </p>
+
+            </div>
+
+
+
+            <!-- Success Message -->
+
+            <div class="success-message"
+                 th:if="${success}"
+                 th:text="${success}">
+
+            </div>
+
+
+
+            <!-- Error Message -->
+
+            <div class="error-message"
+                 th:if="${error}"
+                 th:text="${error}">
+
+            </div>
+
+
+
+            <!-- Registration Form -->
+
+            <form th:action="@{/register}"
+                  th:object="${user}"
+                  method="post"
+                  id="registerForm">
+
+
+                <!-- Full Name -->
+
+                <div class="form-group">
+
+                    <label for="fullName">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        Full Name
+
+                    </label>
+
+                    <input
+					    type="text"
+					    id="fullName"
+					    th:field="*{fullName}"
+					    placeholder="Enter your full name"
+					    pattern="[A-Za-z ]+"
+					    title="Name should contain letters and spaces only"
+					    maxlength="50"
+					    required>
+
+                </div>
+
+
+
+                <!-- Email + Mobile -->
+
+                <div class="form-row">
+
+
+                    <div class="form-group">
+
+                        <label for="email">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                            Email Address
+
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            th:field="*{email}"
+                            placeholder="Enter your email"
+                            required>
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label for="mobile">
+
+                            <i class="fa-solid fa-phone"></i>
+
+                            Mobile Number
+
+                        </label>
+						<input
+						    type="tel"
+						    id="mobile"
+						    th:field="*{mobile}"
+						    placeholder="10-digit mobile number"
+						    pattern="[0-9]{10}"
+						    maxlength="10"
+						    title="Mobile number must contain exactly 10 digits"
+						    required>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Password + Confirm Password -->
+
+                <div class="form-row">
+
+
+                    <div class="form-group">
+
+					    <label for="password">
+					        <i class="fa-solid fa-lock"></i>
+					        Password
+					    </label>
+					
+					    <div class="password-box">
+					
+					        <input
+					            type="password"
+					            id="password"
+					            th:field="*{password}"
+					            placeholder="Enter your password"
+					            minlength="8"
+					            required>
+					
+					        <button
+					            type="button"
+					            class="password-toggle"
+					            id="passwordToggle">
+					
+					            <i class="fa-solid fa-eye"></i>
+					
+					        </button>
+					
+					    </div>
+					
+					    <small id="passwordStrength"></small>
+					
+					</div>
+
+                    <div class="form-group">
+
+					    <label for="confirmPassword">
+					        <i class="fa-solid fa-lock"></i>
+					        Confirm Password
+					    </label>
+					
+					    <div class="password-box">
+					
+					        <input
+					            type="password"
+					            id="confirmPassword"
+					            placeholder="Confirm your password"
+					            required>
+					
+					        <button
+					            type="button"
+					            class="password-toggle"
+					            id="confirmPasswordToggle">
+					
+					            <i class="fa-solid fa-eye"></i>
+					
+					        </button>
+					
+					    </div>
+					
+					    <small id="passwordMatch"></small>
+					
+					</div>
+
+                </div>
+
+
+
+                <!-- Gender -->
+
+                <div class="form-group">
+
+                    <label>
+
+                        <i class="fa-solid fa-venus-mars"></i>
+
+                        Gender
+
+                    </label>
+
+
+                    <div class="gender-options">
+
+
+                        <label class="gender-option">
+
+                            <input
+                                type="radio"
+                                th:field="*{gender}"
+                                value="Male">
+
+                            <span>
+                                <i class="fa-solid fa-mars"></i>
+                                Male
+                            </span>
+
+                        </label>
+
+
+
+                        <label class="gender-option">
+
+                            <input
+                                type="radio"
+                                th:field="*{gender}"
+                                value="Female">
+
+                            <span>
+                                <i class="fa-solid fa-venus"></i>
+                                Female
+                            </span>
+
+                        </label>
+
+
+
+                        <label class="gender-option">
+
+                            <input
+                                type="radio"
+                                th:field="*{gender}"
+                                value="Other">
+
+                            <span>
+                                <i class="fa-solid fa-user"></i>
+                                Other
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Address -->
+
+                <div class="form-group">
+
+                    <label for="address">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        Address
+
+                    </label>
+
+                    <textarea
+                        id="address"
+                        th:field="*{address}"
+                        placeholder="Enter your complete address"
+                        rows="3"
+                        required>
+                    </textarea>
+
+                </div>
+
+
+
+                <!-- City + Pincode -->
+
+                <div class="form-row">
+
+
+                    <div class="form-group">
+
+                        <label for="city">
+
+                            <i class="fa-solid fa-city"></i>
+
+                            City
+
+                        </label>
+
+                        <input
+						    type="text"
+						    id="city"
+						    th:field="*{city}"
+						    placeholder="Enter your city"
+						    pattern="[A-Za-z ]+"
+						    title="City should contain letters and spaces only"
+						    maxlength="50"
+						    required>
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label for="pincode">
+
+                            <i class="fa-solid fa-map-pin"></i>
+
+                            Pincode
+
+                        </label>
+
+                        <input
+						    type="text"
+						    id="pincode"
+						    th:field="*{pincode}"
+						    placeholder="6-digit pincode"
+						    pattern="[0-9]{6}"
+						    maxlength="6"
+						    title="Pincode must contain exactly 6 digits"
+						    required>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Terms -->
+
+                <div class="terms">
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            required>
+
+                        <span>
+                            I agree to the
+                            <a href="#">Terms & Conditions</a>
+                            and
+                            <a href="#">Privacy Policy</a>
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+
+                <!-- Register Button -->
+
+                <button
+                    type="submit"
+                    class="register-button">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Create Account
+
+                </button>
+
+
+            </form>
+
+
+
+            <!-- Login Link -->
+
+            <div class="login-link">
+
+                Already have an account?
+
+                <a th:href="@{/login}">
+                    Login here
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+
+<!-- Registration JavaScript -->
+<script th:src="@{/js/register.js}"></script>
+
+
+</body>
+
+</html>

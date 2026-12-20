@@ -1,0 +1,630 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment | Sakshi Mess</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+            color: #252b36;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .payment-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,.08);
+        }
+
+        .payment-form, .summary {
+            padding: 32px;
+        }
+
+        .summary {
+            background: #f8f9fc;
+            border-left: 1px solid #e8eaf0;
+        }
+
+        h2 { margin-top: 0; }
+
+        .method {
+            display: block;
+            padding: 14px;
+            margin: 12px 0;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .method input { margin-right: 10px; }
+
+        .field { margin-top: 16px; }
+
+        label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d6d9e0;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .pay-button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 24px;
+            border: none;
+            border-radius: 8px;
+            background: #1769e0;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .pay-button:hover { background: #1055bb; }
+
+        .amount {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            margin: 17px 0;
+        }
+
+        .secure {
+            margin-top: 18px;
+            color: #16804a;
+            font-size: 13px;
+        }
+
+        .demo-note {
+            background: #fff7df;
+            padding: 12px;
+            border-radius: 8px;
+            color: #805b00;
+            font-size: 13px;
+            margin-top: 18px;
+        }
+
+        .hidden { display: none; }
+
+        @media(max-width: 700px) {
+            .payment-card { grid-template-columns: 1fr; }
+            .summary { border-left: none; border-top: 1px solid #eee; }
+            .container { margin: 10px auto; }
+        }
+        
+        
+/* Payment Success Popup */
+
+.success-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 25, 45, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 99999;
+    animation: fadeIn 0.35s ease;
+}
+
+.success-modal {
+    width: 100%;
+    max-width: 460px;
+    background: white;
+    border-radius: 18px;
+    padding: 35px 28px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+    animation: popIn 0.4s ease;
+}
+
+.success-icon {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 20px;
+    background: #e4f8ed;
+    color: #159653;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 43px;
+    font-weight: bold;
+}
+
+.success-modal h2 {
+    color: #159653;
+    margin-bottom: 10px;
+}
+
+.success-message {
+    color: #737b88;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.success-details {
+    background: #f7f9fc;
+    border-radius: 11px;
+    padding: 18px;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.success-detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 13px 0;
+    font-size: 14px;
+}
+
+.success-detail-row span {
+    color: #737b88;
+}
+
+.success-detail-row strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.success-paid {
+    color: #159653 !important;
+}
+
+.success-total {
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+    font-size: 18px;
+}
+
+.success-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.success-actions a {
+    padding: 13px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.success-dashboard {
+    background: #1769e0;
+    color: white;
+}
+
+.success-plans {
+    border: 1px solid #d9dee8;
+    color: #414b5a;
+}
+
+.success-footer {
+    color: #9299a5;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+        
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="payment-card">
+
+        <div class="payment-form">
+            <h2>Complete Your Payment</h2>
+            <p>Choose your preferred payment method.</p>
+
+            <form id="paymentForm"
+      th:action="@{/subscribe/demo-payment/process}"
+      method="post">
+
+    <input type="hidden"
+           name="subscriptionCode"
+           th:value="${subscription.subscriptionCode}">
+
+    <!-- Payment method fields start here -->
+
+                <label class="method">
+                    <input type="radio" name="paymentMethod" 
+                           value="UPI" checked>
+                    UPI Payment
+                </label>
+
+                <label class="method">
+                    <input type="radio" name="paymentMethod"
+                           value="CARD">
+                    Credit / Debit Card
+                </label>
+
+                <div id="upiFields">
+                    <div class="field">
+                        <label>UPI ID</label>
+                        <input type="text" name="upiId"
+                               placeholder="example@upi">
+                    </div>
+                </div>
+
+                <div id="cardFields" class="hidden">
+
+                    <div class="field">
+                        <label>Cardholder Name</label>
+                        <input type="text" name="cardName"
+                               placeholder="Name on card">
+                    </div>
+
+                    <div class="field">
+                        <label>Card Number</label>
+                        <input type="text" name="cardNumber"
+                               maxlength="19"
+                               placeholder="XXXX XXXX XXXX XXXX">
+                    </div>
+
+                    <div class="row">
+                        <div class="field">
+                            <label>Expiry Date</label>
+                            <input type="text" name="expiry"
+                                   placeholder="MM/YY">
+                        </div>
+
+                        <div class="field">
+                            <label>CVV</label>
+                            <input type="password" name="cvv"
+                                   maxlength="4"
+                                   placeholder="CVV">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit"
+        class="pay-button"
+        id="paySecurelyBtn">
+
+    <span id="payButtonText">Pay Securely</span>
+
+</button>
+
+                <p class="secure">🔒 Demo checkout interface</p>
+
+                <div class="demo-note">
+                    This is a simulated payment. No real money will be
+                    deducted. Do not enter actual card or banking details.
+                </div>
+
+            </form>
+        </div>
+
+        <div class="summary">
+            <h2>Order Summary</h2>
+
+            <p>Subscription Code</p>
+            <strong th:text="${subscription.subscriptionCode}"></strong>
+
+            <div class="summary-line">
+                <span>Plan</span>
+                <strong th:text="${subscription.planName}"></strong>
+            </div>
+
+            <div class="summary-line">
+                <span>Duration</span>
+                <strong th:text="${subscription.duration}"></strong>
+            </div>
+
+            <div class="summary-line">
+                <span>Base Price</span>
+                <strong th:text="${'₹' + subscription.basePrice}"></strong>
+            </div>
+
+            <div class="summary-line">
+                <span>Delivery Charge</span>
+                <strong th:text="${'₹' + subscription.deliveryCharge}"></strong>
+            </div>
+
+            <hr>
+
+            <p>Total Amount</p>
+            <div class="amount"
+                 th:text="${'₹' + subscription.totalPrice}">
+            </div>
+
+            <a th:href="@{/plans}">Cancel and go back</a>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- Payment Successful Popup -->
+<div class="success-overlay" th:if="${paymentSuccess == true}">
+
+    <div class="success-modal">
+
+        <div class="success-icon">
+            &#10003;
+        </div>
+
+        <h2>Payment Successful!</h2>
+
+        <p class="success-message">
+            Your subscription payment has been completed successfully.
+            Thank you for choosing Sakshi Mess!
+        </p>
+
+        <div class="success-details">
+
+            <div class="success-detail-row">
+                <span>Subscription Code</span>
+                <strong th:text="${subscription.subscriptionCode}"></strong>
+            </div>
+
+            <div class="success-detail-row">
+                <span>Plan</span>
+                <strong th:text="${subscription.planName}"></strong>
+            </div>
+
+            <div class="success-detail-row"
+                 th:if="${subscription.selectedMeals != null
+                         and !subscription.selectedMeals.isEmpty()}">
+                <span>Selected Meals</span>
+                <strong th:text="${subscription.selectedMeals}"></strong>
+            </div>
+
+            <div class="success-detail-row">
+                <span>Payment Status</span>
+                <strong class="success-paid"
+                        th:text="${subscription.paymentStatus}"></strong>
+            </div>
+
+            <div class="success-detail-row">
+                <span>Subscription Status</span>
+                <strong class="success-paid"
+                        th:text="${subscription.subscriptionStatus}"></strong>
+            </div>
+
+            <div class="success-detail-row success-total">
+                <span>Amount Paid</span>
+                <strong th:text="${'₹' + subscription.totalPrice}"></strong>
+            </div>
+
+        </div>
+
+        <div class="success-actions">
+
+            <a th:href="@{/dashboard}" class="success-dashboard">
+                Go to Dashboard
+            </a>
+
+            <a th:href="@{/plans}" class="success-plans">
+                Explore Meal Plans
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const methods = document.querySelectorAll(
+        'input[name="paymentMethod"]'
+    );
+
+    const upiFields = document.getElementById('upiFields');
+    const cardFields = document.getElementById('cardFields');
+
+    methods.forEach(method => {
+        method.addEventListener('change', function () {
+            const isCard = this.value === 'CARD';
+
+            upiFields.classList.toggle('hidden', isCard);
+            cardFields.classList.toggle('hidden', !isCard);
+        });
+    });
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const paymentForm = document.getElementById("paymentForm");
+    const payButton = document.getElementById("paySecurelyBtn");
+    const payButtonText = document.getElementById("payButtonText");
+
+    if (!paymentForm || !payButton) {
+        return;
+    }
+
+    paymentForm.addEventListener("submit", function (event) {
+
+        const selectedMethod = document.querySelector(
+            'input[name="paymentMethod"]:checked'
+        );
+
+        if (!selectedMethod) {
+            event.preventDefault();
+            alert("Please select a payment method.");
+            return;
+        }
+
+        if (selectedMethod.value === "UPI") {
+            const upiId = paymentForm.querySelector(
+                'input[name="upiId"]'
+            );
+
+            if (!upiId || !upiId.value.trim()) {
+                event.preventDefault();
+                alert("Please enter your UPI ID.");
+                return;
+            }
+        }
+
+        if (selectedMethod.value === "CARD") {
+            const cardNumber = paymentForm.querySelector(
+                'input[name="cardNumber"]'
+            );
+
+            const cardName = paymentForm.querySelector(
+                'input[name="cardName"]'
+            );
+
+            const expiry = paymentForm.querySelector(
+                'input[name="expiry"]'
+            );
+
+            const cvv = paymentForm.querySelector(
+                'input[name="cvv"]'
+            );
+
+            if (!cardName.value.trim() ||
+                !cardNumber.value.trim() ||
+                !expiry.value.trim() ||
+                !cvv.value.trim()) {
+
+                event.preventDefault();
+                alert("Please complete all card fields.");
+                return;
+            }
+        }
+
+        // Allow form submission to Spring Boot.
+        payButton.disabled = true;
+        payButtonText.textContent = "Processing Payment...";
+    });
+
+});
+</script>
+
+<!-- PAYMENT SUCCESS POPUP -->
+<div class="success-overlay"
+     th:if="${paymentSuccess == true}">
+
+    <div class="success-modal">
+
+        <div class="success-icon">
+            &#10003;
+        </div>
+
+        <h2>Payment Successful!</h2>
+
+        <p class="success-message">
+            Your subscription payment has been completed successfully.
+            Thank you for choosing Sakshi Mess!
+        </p>
+
+        <div class="success-details">
+
+            <div class="success-detail-row">
+                <span>Subscription Code</span>
+                <strong th:text="${subscription.subscriptionCode}"></strong>
+            </div>
+
+            <div class="success-detail-row">
+                <span>Plan</span>
+                <strong th:text="${subscription.planName}"></strong>
+            </div>
+
+            <div class="success-detail-row"
+                 th:if="${subscription.selectedMeals != null
+                 and !subscription.selectedMeals.isEmpty()}">
+
+                <span>Selected Meals</span>
+                <strong th:text="${subscription.selectedMeals}"></strong>
+            </div>
+
+            <div class="success-detail-row">
+                <span>Payment Status</span>
+                <strong class="success-paid"
+                        th:text="${subscription.paymentStatus}"></strong>
+            </div>
+
+            <div class="success-detail-row">
+                <span>Subscription Status</span>
+                <strong class="success-paid"
+                        th:text="${subscription.subscriptionStatus}"></strong>
+            </div>
+
+            <div class="success-detail-row success-total">
+                <span>Amount Paid</span>
+                <strong th:text="${'₹' + subscription.totalPrice}"></strong>
+            </div>
+
+        </div>
+
+        <div class="success-actions">
+
+            <a th:href="@{/dashboard}"
+               class="success-dashboard">
+                Go to Dashboard
+            </a>
+
+            <a th:href="@{/plans}"
+               class="success-plans">
+                Explore Meal Plans
+            </a>
+
+        </div>
+
+        <p class="success-footer">
+            Sakshi Mess | Payment Confirmation
+        </p>
+
+    </div>
+
+</div>
+
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+```html
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${formTitle} + ' | Sakshi Mess'">Food item</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" th:href="@{/CSS/admin.css}">
+</head>
+
+<body class="admin-body">
+
+<div class="admin-layout">
+
+    <!-- Sidebar -->
+    <div th:replace="~{admin/fragments :: sidebar(${active})}"></div>
+
+    <main class="admin-main">
+
+        <!-- Topbar -->
+        <div th:replace="~{admin/fragments :: topbar(${formTitle})}"></div>
+
+        <!-- Success and error messages -->
+        <div th:replace="~{admin/fragments :: alerts}"></div>
+
+        <section class="content-card form-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2 th:text="${formTitle}">Food item</h2>
+                    <p>Fields marked with * are required.</p>
+                </div>
+
+                <a class="button button-outline" th:href="@{/admin/foods}">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to menu
+                </a>
+            </div>
+
+            <!-- Food form -->
+            <form th:action="@{/admin/foods/save}"
+                  method="post"
+                  th:object="${food}"
+                  class="admin-form">
+
+                <input type="hidden" th:field="*{id}">
+
+                <div class="form-grid">
+
+                    <!-- Food name -->
+                    <div class="field">
+                        <label for="name">Food name *</label>
+                        <input id="name"
+                               type="text"
+                               th:field="*{name}"
+                               maxlength="150"
+                               required
+                               placeholder="e.g. Special Veg Thali">
+                    </div>
+
+                    <!-- Category -->
+                    <div class="field">
+                        <label for="category">Category *</label>
+
+                        <select id="category"
+                                th:field="*{category}"
+                                required>
+
+                            <option value="">Choose category</option>
+                            <option value="Breakfast">Breakfast</option>
+                            <option value="Lunch">Lunch</option>
+                            <option value="Dinner">Dinner</option>
+                            <option value="Snacks">Snacks</option>
+                            <option value="Dessert">Dessert</option>
+                            <option value="Beverage">Beverage</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="field">
+                        <label for="price">Price (₹) *</label>
+
+                        <input id="price"
+                               type="number"
+                               th:field="*{price}"
+                               min="0"
+                               max="100000"
+                               step="0.01"
+                               required>
+                    </div>
+
+                    <!-- Food type -->
+                    <div class="field">
+                        <label for="foodType">Food type</label>
+
+                        <select id="foodType" th:field="*{foodType}">
+                            <option value="Veg">Veg</option>
+                            <option value="Non-Veg">Non-Veg</option>
+                            <option value="Vegan">Vegan</option>
+                        </select>
+                    </div>
+
+                    <!-- Image URL -->
+                    <div class="field full">
+                        <label for="imageUrl">Image URL or static path</label>
+
+                        <input id="imageUrl"
+                               type="text"
+                               th:field="*{imageUrl}"
+                               maxlength="500"
+                               placeholder="/images/menu/chapati.jpg">
+
+                        <small>
+                            For an image in static/images/menu, enter a path
+                            such as /images/menu/chapati.jpg.
+                        </small>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="field full">
+                        <label for="description">Description</label>
+
+                        <textarea id="description"
+                                  th:field="*{description}"
+                                  maxlength="500"
+                                  rows="4"
+                                  placeholder="Describe the meal..."></textarea>
+                    </div>
+
+                    <!-- Availability -->
+                    <div class="field full checkbox-field">
+                        <label>
+                            <input type="checkbox" th:field="*{available}">
+                            Available for customers to order
+                        </label>
+                    </div>
+
+                </div>
+
+                <!-- Form actions -->
+                <div class="form-actions">
+
+                    <a class="button button-outline"
+                       th:href="@{/admin/foods}">
+                        Cancel
+                    </a>
+
+                    <button class="button button-primary" type="submit">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Save food item
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
+```

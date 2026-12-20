@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Reviews | Sakshi Mess Admin</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><link rel="stylesheet" th:href="@{/CSS/admin.css}"></head><body class="admin-body"><div class="admin-layout"><div th:replace="~{admin/fragments :: sidebar(${active})}"></div><main class="admin-main"><div th:replace="~{admin/fragments :: topbar('Reviews')}"></div><div th:replace="~{admin/fragments :: alerts}"></div><section class="content-card"><div class="section-heading"><div><h2>Food reviews</h2><p>Customer ratings and comments submitted for menu items.</p></div><span class="count-chip" th:text="${#lists.size(reviews) + ' review(s)'}">0 reviews</span></div><div class="review-grid"><article class="review-card" th:each="review : ${reviews}"><div class="review-top"><div><strong th:text="${foodNames[review.foodId]}">Food item</strong><small class="cell-sub" th:text="${review.customerUsername}">Customer</small></div><span class="rating-chip"><i class="fa-solid fa-star"></i> <span th:text="${review.rating}">5</span>/5</span></div><p class="review-comment" th:text="${review.comment != null and !review.comment.isBlank() ? review.comment : 'No written comment.'}">Comment</p><div class="review-bottom"><small th:text="${review.createdAt != null ? #temporals.format(review.createdAt, 'dd MMM yyyy') : 'Date unavailable'}">Date</small>
+
+<form th:action="@{/admin/messages/{id}/delete(id=${message.id})}"
+      method="post"
+      class="js-confirm-form"
+      data-confirm-title="Delete contact message?"
+      data-confirm-message="Are you sure you want to delete this contact message? This action cannot be undone.">
+
+    <button class="button button-danger button-small" type="submit">
+        <i class="fa-solid fa-trash"></i> Delete
+    </button>
+</form>
+
+</div></article><div th:if="${#lists.isEmpty(reviews)}" class="empty-panel">No reviews have been submitted yet.</div></div></section><footer class="admin-footer">Sakshi Mess Admin Console</footer></main></div></body></html>

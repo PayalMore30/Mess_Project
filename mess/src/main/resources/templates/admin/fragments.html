@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- ADMIN SIDEBAR -->
+<aside th:fragment="sidebar(active)" class="admin-sidebar">
+
+    <a class="admin-brand" th:href="@{/admin}">
+        <span class="brand-mark">
+            <i class="fa-solid fa-utensils"></i>
+        </span>
+        <span>
+            Sakshi<span class="brand-accent">Mess</span>
+            <small>ADMIN CONSOLE</small>
+        </span>
+    </a>
+
+    <div class="side-label">WORKSPACE</div>
+
+    <nav class="admin-nav">
+        <a th:href="@{/admin}"
+           th:classappend="${active == 'dashboard'} ? ' active'">
+            <i class="fa-solid fa-chart-pie"></i> Dashboard
+        </a>
+
+        <a th:href="@{/admin/foods}"
+           th:classappend="${active == 'foods'} ? ' active'">
+            <i class="fa-solid fa-bowl-food"></i> Food menu
+        </a>
+
+        <a th:href="@{/admin/orders}"
+           th:classappend="${active == 'orders'} ? ' active'">
+            <i class="fa-solid fa-receipt"></i> Orders
+        </a>
+        
+        
+
+        <a th:href="@{/admin/customers}"
+           th:classappend="${active == 'customers'} ? ' active'">
+            <i class="fa-solid fa-users"></i> Customers
+        </a>
+
+        <a th:href="@{/admin/reviews}"
+           th:classappend="${active == 'reviews'} ? ' active'">
+            <i class="fa-solid fa-star"></i> Reviews
+        </a>
+
+        <a th:href="@{/admin/messages}"
+           th:classappend="${active == 'messages'} ? ' active'">
+            <i class="fa-solid fa-envelope"></i> Contact messages
+        </a>
+        
+<a th:href="@{/admin/subscriptions}"
+   th:classappend="${active == 'subscriptions'} ? ' active' : ''">
+    <i class="fas fa-calendar-check"></i>
+    <span>Subscriptions</span>
+</a>
+        
+        <a th:href="@{/admin/reports}"
+		   th:classappend="${active == 'reports'} ? ' active' : ''">
+		    <i class="fas fa-chart-bar"></i>
+		    <span>Reports</span>
+		</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a th:href="@{/}" class="back-site">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            View website
+        </a>
+
+        <form th:action="@{/logout}" method="post">
+            <button class="side-logout" type="submit">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Sign out
+            </button>
+        </form>
+    </div>
+
+</aside>
+
+
+<!-- ADMIN TOPBAR -->
+<header th:fragment="topbar(title)" class="admin-topbar">
+    <div>
+        <div class="eyebrow">SAKSHI MESS / ADMIN</div>
+        <h1 th:text="${title}">Dashboard</h1>
+    </div>
+
+    <div class="admin-top-actions">
+        <span class="admin-status">
+            <span></span> Admin access
+        </span>
+
+        <div class="admin-avatar">
+            <i class="fa-solid fa-user-shield"></i>
+        </div>
+    </div>
+</header>
+
+
+<!-- FLASH MESSAGES AND CONFIRMATION MODAL -->
+<div th:fragment="alerts" class="flash-area">
+
+    <div th:if="${successMessage}"
+         class="flash success"
+         role="status"
+         th:text="${successMessage}">
+    </div>
+
+    <div th:if="${errorMessage}"
+         class="flash error"
+         role="alert"
+         th:text="${errorMessage}">
+    </div>
+
+    <!-- Confirmation modal -->
+    <div id="adminConfirmModal"
+         class="admin-modal"
+         aria-hidden="true"
+         style="display: none;">
+
+        <div class="admin-modal-backdrop"
+             data-modal-close>
+        </div>
+
+        <div class="admin-modal-card"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="adminConfirmTitle">
+
+            <div class="modal-icon">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+
+            <h2 id="adminConfirmTitle">Are you sure?</h2>
+
+            <p id="adminConfirmMessage">
+                Please confirm this action.
+            </p>
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        class="button button-outline"
+                        id="adminConfirmCancel">
+                    Keep it
+                </button>
+
+                <button type="button"
+                        class="button button-danger"
+                        id="adminConfirmProceed">
+                    Yes, continue
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Load the admin JavaScript -->
+    <script th:src="@{/js/admin.js}" defer></script>
+
+</div>
+
+</body>
+</html>

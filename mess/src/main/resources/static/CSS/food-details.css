@@ -1,0 +1,926 @@
+/* =========================================================
+   FOOD DETAILS PAGE
+   Sakshi Mess
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+
+/* =========================================================
+   MAIN PAGE
+========================================================= */
+
+.food-details-page {
+    padding: 45px 20px 90px;
+    min-height: 70vh;
+}
+
+.details-container {
+    width: 100%;
+    max-width: 1180px;
+    margin: auto;
+}
+
+
+/* =========================================================
+   BACK BUTTON
+========================================================= */
+
+.back-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #1e5631;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    margin-bottom: 28px;
+
+    transition: all 0.3s ease;
+}
+
+.back-menu-btn:hover {
+    color: #e85d04;
+    transform: translateX(-4px);
+}
+
+
+/* =========================================================
+   MAIN PRODUCT CARD
+========================================================= */
+
+.food-product-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    background: #ffffff;
+
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 15px 45px rgba(15, 23, 42, 0.08);
+
+    border: 1px solid #eef2f7;
+}
+
+
+/* =========================================================
+   IMAGE
+========================================================= */
+
+.food-image-section {
+    min-height: 580px;
+    background: #e2e8f0;
+}
+
+.main-food-image {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+    min-height: 580px;
+
+    overflow: hidden;
+}
+
+.main-food-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 580px;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: transform 0.6s ease;
+}
+
+.food-product-card:hover .main-food-image img {
+    transform: scale(1.03);
+}
+
+
+/* =========================================================
+   FOOD TYPE BADGE
+========================================================= */
+
+.food-type-badge {
+    position: absolute;
+
+    top: 22px;
+    right: 22px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 9px 15px;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    backdrop-filter: blur(8px);
+}
+
+.food-type-badge.veg {
+    background: rgba(240, 253, 244, 0.95);
+    color: #15803d;
+
+    border: 1px solid #86efac;
+}
+
+.food-type-badge.nonveg {
+    background: rgba(254, 242, 242, 0.95);
+    color: #dc2626;
+
+    border: 1px solid #fca5a5;
+}
+
+.badge-dot {
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: currentColor;
+}
+
+
+/* =========================================================
+   FOOD INFORMATION
+========================================================= */
+
+.food-information {
+    padding: 55px 50px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+/* CATEGORY */
+
+.food-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    width: fit-content;
+
+    color: #e85d04;
+    background: #fff7ed;
+
+    padding: 7px 14px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.5px;
+
+    margin-bottom: 17px;
+}
+
+
+/* TITLE */
+
+.food-information h1 {
+    margin: 0 0 15px;
+
+    color: #0f172a;
+
+    font-size: 40px;
+    line-height: 1.2;
+
+    font-weight: 800;
+}
+
+
+/* DESCRIPTION */
+
+.food-description {
+    color: #64748b;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    margin: 0 0 27px;
+}
+
+
+/* =========================================================
+   PRICE
+========================================================= */
+
+.price-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 19px 0;
+
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+
+    margin-bottom: 18px;
+}
+
+.price-label {
+    color: #64748b;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.food-price {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+
+    color: #1e5631;
+}
+
+.food-price span {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.food-price strong {
+    font-size: 31px;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   AVAILABILITY
+========================================================= */
+
+.availability-section {
+    margin-bottom: 22px;
+}
+
+.available-status,
+.unavailable-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.available-status {
+    color: #16a34a;
+}
+
+.unavailable-status {
+    color: #dc2626;
+}
+
+
+/* =========================================================
+   ORDER SECTION
+========================================================= */
+
+.order-section {
+    margin-bottom: 25px;
+}
+
+
+/* QUANTITY */
+
+.quantity-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 17px;
+}
+
+.quantity-section label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+
+    border: 1px solid #dbe2ea;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    height: 42px;
+}
+
+.quantity-control button {
+    width: 42px;
+    height: 42px;
+
+    border: none;
+
+    background: #f8fafc;
+
+    color: #1e5631;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.quantity-control button:hover {
+    background: #1e5631;
+    color: white;
+}
+
+.quantity-control span {
+    width: 45px;
+
+    text-align: center;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    color: #1e293b;
+}
+
+
+/* =========================================================
+   ACTION BUTTONS
+========================================================= */
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+}
+
+.add-cart-details-btn,
+.buy-now-btn {
+    border: none;
+
+    padding: 14px 15px;
+
+    border-radius: 11px;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    transition: all 0.3s ease;
+}
+
+.add-cart-details-btn {
+    background: #1e5631;
+    color: white;
+}
+
+.add-cart-details-btn:hover {
+    background: #174426;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(30, 86, 49, 0.22);
+}
+
+.buy-now-btn {
+    background: #e85d04;
+    color: white;
+}
+
+.buy-now-btn:hover {
+    background: #d94f00;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(232, 93, 4, 0.22);
+}
+
+
+/* =========================================================
+   UNAVAILABLE BOX
+========================================================= */
+
+.unavailable-box {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 13px;
+
+    background: #fef2f2;
+
+    border: 1px solid #fecaca;
+
+    padding: 15px;
+
+    border-radius: 12px;
+
+    margin-bottom: 25px;
+
+    color: #dc2626;
+}
+
+.unavailable-box > i {
+    font-size: 20px;
+}
+
+.unavailable-box strong {
+    display: block;
+
+    font-size: 13px;
+
+    margin-bottom: 3px;
+}
+
+.unavailable-box p {
+    margin: 0;
+
+    font-size: 11px;
+
+    color: #b91c1c;
+}
+
+
+/* =========================================================
+   FEATURES
+========================================================= */
+
+.food-features {
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 11px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #e2e8f0;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.feature-icon {
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    border-radius: 10px;
+
+    background: #f0fdf4;
+
+    color: #1e5631;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.feature-item strong {
+    display: block;
+
+    color: #334155;
+
+    font-size: 12px;
+
+    margin-bottom: 2px;
+}
+
+.feature-item span {
+    display: block;
+
+    color: #94a3b8;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   SECTION HEADING
+========================================================= */
+
+.section-heading {
+    text-align: center;
+
+    margin-bottom: 35px;
+}
+
+.section-heading > span {
+    display: block;
+
+    color: #e85d04;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 8px;
+}
+
+.section-heading h2 {
+    margin: 0;
+
+    color: #0f172a;
+
+    font-size: 28px;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   ABOUT FOOD
+========================================================= */
+
+.about-food-section {
+    padding: 85px 0 30px;
+}
+
+.about-food-content {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.about-card {
+    background: white;
+
+    border: 1px solid #eef2f7;
+
+    border-radius: 17px;
+
+    padding: 30px 25px;
+
+    text-align: center;
+
+    transition: all 0.3s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 12px 30px rgba(15, 23, 42, 0.07);
+}
+
+.about-icon {
+    width: 55px;
+    height: 55px;
+
+    margin: 0 auto 17px;
+
+    border-radius: 50%;
+
+    background: #f0fdf4;
+
+    color: #1e5631;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 20px;
+}
+
+.about-card h3 {
+    margin: 0 0 9px;
+
+    color: #1e293b;
+
+    font-size: 15px;
+}
+
+.about-card p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   RELATED FOOD
+========================================================= */
+
+.related-food-section {
+    padding: 75px 0 20px;
+}
+
+.related-food-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 20px;
+}
+
+
+/* CARD */
+
+.related-food-card {
+    background: white;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    border: 1px solid #eef2f7;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.related-food-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 14px 30px rgba(15, 23, 42, 0.08);
+}
+
+
+/* IMAGE */
+
+.related-image {
+    height: 190px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: #e2e8f0;
+}
+
+.related-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: transform 0.5s ease;
+}
+
+.related-food-card:hover .related-image img {
+    transform: scale(1.06);
+}
+
+
+/* RELATED TYPE */
+
+.related-type {
+    position: absolute;
+
+    top: 12px;
+    right: 12px;
+
+    width: 29px;
+    height: 29px;
+
+    border-radius: 50%;
+
+    background: #f0fdf4;
+
+    color: #16a34a;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 12px;
+}
+
+.related-type.nonveg {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+
+/* RELATED INFO */
+
+.related-info {
+    padding: 17px;
+}
+
+.related-category {
+    display: block;
+
+    color: #e85d04;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.7px;
+
+    margin-bottom: 5px;
+}
+
+.related-info h3 {
+    margin: 0 0 13px;
+
+    color: #1e293b;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+.related-bottom {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+.related-bottom strong {
+    color: #1e5631;
+
+    font-size: 17px;
+}
+
+.view-item {
+    color: #64748b;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    transition: color 0.2s ease;
+}
+
+.related-food-card:hover .view-item {
+    color: #e85d04;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .food-product-card {
+        grid-template-columns: 1fr;
+    }
+
+    .food-image-section,
+    .main-food-image,
+    .main-food-image img {
+        min-height: 450px;
+    }
+
+    .food-information {
+        padding: 40px;
+    }
+
+    .related-food-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .food-details-page {
+        padding: 30px 15px 70px;
+    }
+
+    .food-image-section,
+    .main-food-image,
+    .main-food-image img {
+        min-height: 350px;
+    }
+
+    .food-information {
+        padding: 30px 25px;
+    }
+
+    .food-information h1 {
+        font-size: 31px;
+    }
+
+    .about-food-content {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .food-details-page {
+        padding: 25px 12px 60px;
+    }
+
+    .food-image-section,
+    .main-food-image,
+    .main-food-image img {
+        min-height: 280px;
+    }
+
+    .food-type-badge {
+        top: 13px;
+        right: 13px;
+
+        padding: 7px 11px;
+
+        font-size: 10px;
+    }
+
+    .food-information {
+        padding: 25px 18px;
+    }
+
+    .food-information h1 {
+        font-size: 27px;
+    }
+
+    .food-description {
+        font-size: 13px;
+    }
+
+    .food-price strong {
+        font-size: 27px;
+    }
+
+    .action-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .related-food-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+}

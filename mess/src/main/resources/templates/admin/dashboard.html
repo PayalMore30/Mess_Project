@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sakshi Mess | Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/CSS/admin.css}">
+</head>
+<body class="admin-body">
+    <div class="admin-layout">
+        <div th:replace="~{admin/fragments :: sidebar(${active})}"></div>
+        
+        <main class="admin-main">
+            <div th:replace="~{admin/fragments :: topbar('Dashboard')}"></div>
+            <div th:replace="~{admin/fragments :: alerts}"></div>
+            
+            <section class="welcome-banner">
+                <div>
+                    <p class="eyebrow light">YOUR BUSINESS AT A GLANCE</p>
+                    <h2>Good work starts with a clear view.</h2>
+                    <p>Manage your menu, customer orders and daily operations from one place.</p>
+                </div>
+                <div class="welcome-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+            </section>
+            
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                    <div>
+                        <p>Total orders</p>
+                        <strong th:text="${orderCount}">0</strong>
+                        <small>All recorded orders</small>
+                    </div>
+                </article>
+                
+                <article class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                    </div>
+                    <div>
+                        <p>Order value</p>
+                        <strong th:text="${'₹' + #numbers.formatDecimal(orderValue, 1, 2)}">₹0.00</strong>
+                        <small>Excludes cancelled orders</small>
+                    </div>
+                </article>
+                
+                <article class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <p>Accounts</p>
+                        <strong th:text="${customerCount}">0</strong>
+                        <small>Registered users, including admins</small>
+                    </div>
+                </article>
+                
+                <article class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-bowl-food"></i>
+                    </div>
+                    <div>
+                        <p>Food items</p>
+                        <strong th:text="${foodCount}">0</strong>
+                        <small>Items in your menu</small>
+                    </div>
+                </article>
+            </section>
+            
+            <a th:href="@{/admin/orders/today}" class="button button-primary">
+    <i class="fa-solid fa-calendar-day"></i>
+    Today's Orders
+</a>
+            
+            <section class="content-card">
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent orders</h2>
+                        <p>Latest activity from your customers.</p>
+                    </div>
+                    <a class="button button-outline" th:href="@{/admin/orders}">
+                        View all orders <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="order : ${recentOrders}">
+                                <td class="strong" th:text="${'#' + order.id}">#1</td>
+                                <td>
+                                    <strong th:text="${order.customerName}">Customer</strong>
+                                    <small class="cell-sub" th:text="${order.username}">email</small>
+                                </td>
+                                <td th:text="${order.createdAt != null ? #temporals.format(order.createdAt, 'dd MMM yyyy, hh:mm a') : '—'}">Date</td>
+                                <td class="strong" th:text="${'₹' + #numbers.formatDecimal(order.totalAmount, 1, 2)}">₹0</td>
+                                <td>
+                                    <span class="status-pill" th:classappend="${' status-' + #strings.replace(#strings.toLowerCase(order.orderStatus), '_', '-')}" th:text="${order.orderStatus}">CONFIRMED</span>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(recentOrders)}">
+                                <td colspan="5" class="empty-state">No orders have been placed yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <section class="quick-grid">
+                <a th:href="@{/admin/foods/new}" class="quick-card">
+                    <span class="quick-icon"><i class="fa-solid fa-plus"></i></span>
+                    <span><strong>Add a food item</strong><small>Update your menu offering</small></span>
+                    <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+                </a>
+                
+                <a th:href="@{/admin/orders}" class="quick-card">
+                    <span class="quick-icon blue"><i class="fa-solid fa-truck-fast"></i></span>
+                    <span><strong>Process orders</strong><small>Update order progress</small></span>
+                    <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+                </a>
+                
+                <a th:href="@{/admin/messages}" class="quick-card">
+                    <span class="quick-icon purple"><i class="fa-solid fa-message"></i></span>
+                    <span><strong>Contact inbox</strong><small>Read customer messages</small></span>
+                    <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+                </a>
+                
+                <a th:href="@{/admin/deliveries}" class="quick-card">
+				    <span class="quick-icon blue">
+				        <i class="fa-solid fa-truck-fast"></i>
+				    </span>
+				
+				    <span>
+				        <strong>Manage deliveries</strong>
+				        <small>Assign delivery persons and track deliveries</small>
+				    </span>
+				
+				    <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+				</a>
+            </section>
+            
+            <footer class="admin-footer">
+                Sakshi Mess Admin Console <span>Manage carefully · Serve freshly</span>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>

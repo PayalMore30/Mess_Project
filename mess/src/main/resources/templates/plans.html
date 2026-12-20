@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MealMate | Meal Plans</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{/CSS/navbar.css}">
+    <link rel="stylesheet" th:href="@{/CSS/plans.css}">
+    <link rel="stylesheet" th:href="@{/CSS/footer.css}">
+</head>
+
+<body>
+
+<!-- NAVBAR THYMELEAF FRAGMENT -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<!-- =========================================
+                HERO SECTION
+========================================= -->
+<section class="plans-hero">
+    <div class="plans-hero-content">
+        <div class="live-status-pill">
+            <span class="status-dot"></span>
+            <span>Kitchen Open & Taking Orders for Today</span>
+        </div>
+
+        <h1>One Subscription. <span>Authentic Home Food Daily.</span></h1>
+        <p>Hygienic, wholesome meals delivered hot to your doorstep or served fresh at our mess. Flexible scheduling with 1-click pause option.</p>
+
+        <!-- REAL-TIME INTERACTIVE CONTROLS -->
+        <div class="interactive-controls">
+            <!-- Duration Toggle -->
+            <div class="toggle-group">
+                <button class="toggle-btn active" id="btnMonthly">Monthly (30 Days)</button>
+                <button class="toggle-btn" id="btnWeekly">Weekly (7 Days)</button>
+            </div>
+
+            <!-- Dining Mode Toggle (Dine-in vs Delivery) -->
+            <div class="toggle-group">
+                <button class="toggle-btn active" id="btnMess">
+                    <i class="fa-solid fa-utensils"></i> Dine-in (Mess)
+                </button>
+                <button class="toggle-btn" id="btnHome">
+                    <i class="fa-solid fa-motorcycle"></i> Home Delivery
+                </button>
+            </div>
+
+            <!-- Diet Toggle -->
+            <div class="diet-switch-wrapper">
+                <span class="diet-label veg-label active" id="vegLabel">Pure Veg</span>
+                <label class="switch">
+                    <input type="checkbox" id="dietToggle">
+                    <span class="slider round"></span>
+                </label>
+                <span class="diet-label nonveg-label" id="nonVegLabel">Non-Veg Included</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================
+                PLANS SECTION
+========================================= -->
+<section class="plans-section">
+    <div class="container">
+        <div class="plans-grid">
+
+            <!-- PLAN 1: DAILY LUNCH -->
+            <div class="meal-plan-card">
+                <div class="plan-top">
+                    <div class="plan-icon">
+                        <i class="fa-solid fa-bowl-rice"></i>
+                    </div>
+                    <div>
+                        <span class="plan-label">ESSENTIAL PASS</span>
+                        <h2>Daily Lunch</h2>
+                    </div>
+                </div>
+
+                <p class="plan-description">Fresh afternoon meal packed in insulated tiffins or served fresh at our mess counter.</p>
+
+                <!-- Dynamic Price -->
+                <div class="plan-price">
+                    <span class="currency">₹</span>
+                    <span class="price" id="priceLunch">2,000</span>
+                    <span class="duration" id="durLunch">/ month</span>
+                </div>
+				<div class="delivery-info" id="deliveryInfoLunch">
+
+				    <i class="fa-solid fa-motorcycle"></i>
+				
+				    <span>
+				        Includes ₹<span id="deliveryChargeLunch">300</span>
+				        home delivery charge
+				    </span>
+				
+				</div>
+                <!-- Live Menu Sneak Peek -->
+                <div class="menu-sneak-peek">
+                    <div class="sneak-title"><i class="fa-solid fa-utensils"></i> Typical Thali Contents:</div>
+                    <ul class="meal-items-list" id="lunchMenu">
+                        <li><i class="fa-solid fa-check"></i> 3 Chapatis / Bhakari</li>
+                        <li><i class="fa-solid fa-check"></i> 1 Vegetable</li>
+                        <li><i class="fa-solid fa-check"></i> Dal Tadka</li>
+                        <li><i class="fa-solid fa-check"></i> Steamed Rice & Salad</li>
+                    </ul>
+                </div>
+
+                <div class="meal-schedule">
+                    <span class="active-meal"><i class="fa-solid fa-sun"></i> Lunch (12:30 PM - 2:00 PM)</span>
+                </div>
+
+                <button class="choose-plan-btn" data-plan="Daily Lunch">Choose Lunch Pass <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+
+            <!-- PLAN 2: FEATURED LUNCH + DINNER -->
+            <div class="meal-plan-card featured-plan">
+                <div class="recommended-badge"><i class="fa-solid fa-fire"></i> MOST POPULAR CHOICE</div>
+
+                <div class="plan-top">
+                    <div class="plan-icon featured-icon">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <div>
+                        <span class="plan-label">BEST VALUE PASS</span>
+                        <h2>Lunch + Dinner</h2>
+                    </div>
+                </div>
+
+                <p class="plan-description">Complete daily nutrition for working professionals & students. Includes free Sunday sweets.</p>
+
+                <!-- Dynamic Price -->
+                <div class="plan-price">
+                    <span class="currency">₹</span>
+                    <span class="price" id="priceDual">3,500</span>
+                    <span class="duration" id="durDual">/ month</span>
+                </div>
+				<div class="delivery-info" id="deliveryInfoDual">
+
+				    <i class="fa-solid fa-motorcycle"></i>
+				
+				    <span>
+				        Includes ₹<span id="deliveryChargeDual">500</span>
+				        home delivery charge
+				    </span>
+				
+				</div>
+                <div class="save-money"><i class="fa-solid fa-shield-halved"></i> Includes Free 5-Day Meal Pause Credit</div>
+
+                <!-- Live Menu Sneak Peek -->
+                <div class="menu-sneak-peek">
+                    <div class="sneak-title"><i class="fa-solid fa-utensils"></i> Daily Menu Variety:</div>
+                    <ul class="meal-items-list" id="dualMenu">
+                        <li><i class="fa-solid fa-check"></i> <b>Lunch:</b> 3 Chapatis,1 Vegetable Dal, Rice & Salad</li>
+                        <li><i class="fa-solid fa-check"></i> <b>Dinner:</b> 3 Chapatis,1 Vegetable Dal, Rice & Complimentary Sweet every Thursday </li>
+                        
+                        <li><i class="fa-solid fa-check"></i> The Non-veg Thali is available in every Wednesday & Sunday</li>
+                    </ul>
+                </div>
+
+                <div class="meal-schedule">
+                    <span class="active-meal"><i class="fa-solid fa-sun"></i> Lunch</span>
+                    <span class="active-meal"><i class="fa-solid fa-moon"></i> Dinner</span>
+                </div>
+
+                <button class="choose-plan-btn featured-btn" data-plan="Lunch + Dinner">Subscribe Now <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+
+            <!-- PLAN 3: FULL DAY PLAN -->
+            <div class="meal-plan-card">
+                <div class="plan-top">
+                    <div class="plan-icon">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div>
+                        <span class="plan-label">ALL INCLUSIVE</span>
+                        <h2>Full Day Pass</h2>
+                    </div>
+                </div>
+
+                <p class="plan-description">Zero cooking or grocery worries. Breakfast, Lunch, and Dinner provided daily.</p>
+
+                <!-- Dynamic Price -->
+                <div class="plan-price">
+                    <span class="currency">₹</span>
+                    <span class="price" id="priceFull">5,000</span>
+                    <span class="duration" id="durFull">/ month</span>
+                </div>
+				<div class="delivery-info" id="deliveryInfoFull">
+				
+				    <i class="fa-solid fa-motorcycle"></i>
+				
+				    <span>
+				        Includes ₹<span id="deliveryChargeFull">600</span>
+				        home delivery charge
+				    </span>
+				
+				</div>
+                <!-- Live Menu Sneak Peek -->
+                <div class="menu-sneak-peek">
+                    <div class="sneak-title"><i class="fa-solid fa-utensils"></i> What you get daily:</div>
+                    <ul class="meal-items-list" id="fullMenu">
+                        <li><i class="fa-solid fa-check"></i> <b>Breakfast:</b> Poha/Upma/Paratha + Tea</li>
+                        <li><i class="fa-solid fa-check"></i> <b>Lunch: & Dinner:</b> Full Executive Thali - including 3 Chapatis / Bhakari,1 vegetable, Dal,Rice & Salad</li>
+                        <li><i class="fa-solid fa-check"></i>Only at Wednesday and Sunday the Non-veg thali will served</li>
+                        <li><i class="fa-solid fa-check"></i> Custom Less-Oil / Low-Spicy Option</li>
+                    </ul>
+                </div>
+
+                <div class="meal-schedule">
+                    <span class="active-meal"><i class="fa-solid fa-mug-hot"></i> Breakfast</span>
+                    <span class="active-meal"><i class="fa-solid fa-sun"></i> Lunch</span>
+                    <span class="active-meal"><i class="fa-solid fa-moon"></i> Dinner</span>
+                </div>
+
+                <button class="choose-plan-btn" data-plan="Full Day Pass">Get Full Pass <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+			
+        </div>
+        
+        <!-- Custom Plan Section -->
+<div class="custom-plan-trigger">
+    <h2>Create Your Own Meal Plan</h2>
+    <p>
+        Choose your preferred meals, dates, food type and dining option.
+        Build a subscription that suits your daily routine.
+    </p>
+
+    <button type="button" id="openCustomPlan">
+        <i class="fa-solid fa-sliders"></i>
+        Customize Your Own Plan
+    </button>
+</div>
+    </div>
+</section>
+
+
+
+<!-- =========================================
+            COMPARISON SECTION
+========================================= -->
+<section class="comparison-section">
+    <div class="container">
+        <div class="section-heading">
+            <span>PLAN MATRIX</span>
+            <h2>Compare Subscription Features</h2>
+        </div>
+
+        <div class="comparison-wrapper">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Features</th>
+                        <th>Daily Lunch</th>
+                        <th>Lunch + Dinner</th>
+                        <th>Full Day Pass</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Breakfast Included</td>
+                        <td><i class="fa-solid fa-xmark no"></i></td>
+                        <td><i class="fa-solid fa-xmark no"></i></td>
+                        <td><i class="fa-solid fa-check yes"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Lunch Included</td>
+                        <td><i class="fa-solid fa-check yes"></i></td>
+                        <td><i class="fa-solid fa-check yes"></i></td>
+                        <td><i class="fa-solid fa-check yes"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Dinner Included</td>
+                        <td><i class="fa-solid fa-xmark no"></i></td>
+                        <td><i class="fa-solid fa-check yes"></i></td>
+                        <td><i class="fa-solid fa-check yes"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Pause / Skip Meals</td>
+                        <td>Up to 2 Days</td>
+                        <td>Up to 5 Days</td>
+                        <td>Unlimited</td>
+                    </tr>
+                    <tr>
+                        <td>Sunday Special Sweet</td>
+                        <td><i class="fa-solid fa-xmark no"></i></td>
+                        <td><i class="fa-solid fa-check yes"></i></td>
+                        <td><i class="fa-solid fa-check yes"></i></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================
+            CHECKOUT MODAL (NEW)
+========================================= -->
+<div class="modal-overlay" id="checkoutModal">
+    <div class="modal-card">
+        <button class="modal-close-btn" id="btnCloseModal"><i class="fa-solid fa-xmark"></i></button>
+        
+        <div class="modal-header">
+            <h3>Complete Subscription</h3>
+            <p>Review plan details & confirm start date</p>
+        </div>
+
+        <form id="subscriptionForm" th:action="@{/subscribe}" method="POST">
+            <!-- Summary Box -->
+            <div class="order-summary-box">
+                <div class="summary-row header-row">
+                    <span id="summaryPlanName">Lunch + Dinner</span>
+                    <span class="badge" id="summaryBadge">Monthly • Pure Veg</span>
+                </div>
+                <hr>
+                <div class="summary-row">
+                    <span>Base Plan Price</span>
+                    <span>₹<span id="summaryBasePrice">3,500</span></span>
+                </div>
+                <div class="summary-row" id="deliveryFeeRow">
+                    <span>Delivery Charge</span>
+                    <span>₹<span id="summaryDeliveryPrice">500</span></span>
+                </div>
+                <hr>
+                <div class="summary-row total-row">
+                    <span>Total Amount</span>
+                    <span>₹<span id="summaryTotalPrice">4,000</span></span>
+                </div>
+            </div>
+
+            <!-- Onboarding Inputs -->
+            <div class="form-group">
+                <label for="startDate"><i class="fa-solid fa-calendar-days"></i> Subscription Start Date</label>
+                <input type="date" id="startDate" name="startDate" required>
+            </div>
+
+            <div class="form-group" id="addressGroup">
+                <label for="deliveryAddress"><i class="fa-solid fa-location-dot"></i> Delivery Address</label>
+                <textarea id="deliveryAddress" name="deliveryAddress" rows="2" placeholder="House/Flat No., Building, Street Name, Landmark"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="specialNotes"><i class="fa-solid fa-comment-dots"></i> Meal Preferences (Optional)</label>
+                <input type="text" id="specialNotes" name="specialNotes" placeholder="e.g. Less oil, medium spicy, extra chapatis">
+            </div>
+
+            <!-- Hidden Fields Passed to Spring Boot Controller -->
+            <input type="hidden" id="inputPlanName" name="planName">
+            <input type="hidden" id="inputDuration" name="duration">
+            <input type="hidden" id="inputDiet" name="diet">
+            <input type="hidden" id="inputDiningType" name="diningType">
+            <input type="hidden" id="inputTotalPrice" name="totalPrice">
+
+            <button type="submit" class="confirm-pay-btn">Proceed to Pay <i class="fa-solid fa-lock"></i></button>
+        </form>
+    </div>
+</div>
+
+<!-- Custom Plan Modal -->
+<div id="customPlanModal" class="custom-modal">
+
+    <div class="custom-modal-content">
+
+        <button type="button" class="custom-close" id="closeCustomPlan">
+            &times;
+        </button>
+
+        <h2>Create Your Custom Plan</h2>
+        <p class="custom-subtitle">
+            Select the meals and subscription details you prefer.
+        </p>
+
+        <form th:action="@{/subscribe/custom}" method="post"
+              id="customPlanForm">
+              
+
+            <!-- Meal Selection -->
+            <div class="custom-form-group">
+                <label>Select Your Meals</label>
+
+                <div class="meal-selection">
+
+                    <label class="meal-option">
+                        <input type="checkbox" name="selectedMeals"
+                               value="Breakfast">
+                        <span>
+                            <i class="fa-solid fa-mug-hot"></i>
+                            Breakfast
+                        </span>
+                    </label>
+
+                    <label class="meal-option">
+                        <input type="checkbox" name="selectedMeals"
+                               value="Lunch">
+                        <span>
+                            <i class="fa-solid fa-bowl-food"></i>
+                            Lunch
+                        </span>
+                    </label>
+
+                    <label class="meal-option">
+                        <input type="checkbox" name="selectedMeals"
+                               value="Dinner">
+                        <span>
+                            <i class="fa-solid fa-utensils"></i>
+                            Dinner
+                        </span>
+                    </label>
+
+                </div>
+            </div>
+
+            <!-- Date Selection -->
+            <div class="custom-date-row">
+
+                <div class="custom-form-group">
+                    <label for="customStartDate">Start Date</label>
+                    <input type="date" id="customStartDate"
+                           name="startDate" required>
+                </div>
+
+                <div class="custom-form-group">
+                    <label for="customEndDate">End Date</label>
+                    <input type="date" id="customEndDate"
+                           name="endDate" required>
+                </div>
+
+            </div>
+
+            <!-- Diet Selection -->
+            <div class="custom-form-group">
+                <label for="customDiet">Food Preference</label>
+
+                <select name="diet" id="customDiet" required>
+                    <option value="Pure Veg">Pure Veg</option>
+                    <option value="Non-Veg">Non-Veg</option>
+                </select>
+            </div>
+
+            <!-- Dining Type -->
+            <div class="custom-form-group">
+                <label for="customDiningType">Dining Option</label>
+
+                <select name="diningType" id="customDiningType" required>
+                    <option value="Dine-in">Dine-in</option>
+                    <option value="Home Delivery">Home Delivery</option>
+                </select>
+            </div>
+
+            <!-- Delivery Address -->
+            <div class="custom-form-group" id="customAddressGroup"
+                 style="display:none;">
+
+                <label for="customDeliveryAddress">Delivery Address</label>
+
+                <textarea name="deliveryAddress"
+                          id="customDeliveryAddress"
+                          rows="3"
+                          placeholder="Enter your complete delivery address"></textarea>
+            </div>
+
+            <!-- Special Notes -->
+            <div class="custom-form-group">
+                <label for="customSpecialNotes">
+                    Special Instructions (Optional)
+                </label>
+
+                <textarea name="specialNotes"
+                          id="customSpecialNotes"
+                          rows="2"
+                          placeholder="Any special instructions?"></textarea>
+            </div>
+
+            <!-- Price Summary -->
+            <div class="custom-price-summary">
+
+                <div>
+                    <span>Selected Meals</span>
+                    <strong id="customMealSummary">None</strong>
+                </div>
+
+                <div>
+                    <span>Subscription Days</span>
+                    <strong id="customDays">0</strong>
+                </div>
+
+                <div>
+                    <span>Meal Price</span>
+                    <strong id="customBasePrice">₹0</strong>
+                </div>
+
+                <div>
+                    <span>Delivery Charge</span>
+                    <strong id="customDeliveryCharge">₹0</strong>
+                </div>
+
+                <div class="custom-total">
+                    <span>Total Amount</span>
+                    <strong id="customTotalPrice">₹0</strong>
+                </div>
+
+            </div>
+
+            <p class="custom-price-note">
+                Price is calculated automatically according to your selected
+                meals, dates and food preference.
+            </p>
+
+            <button type="submit" class="custom-submit-btn">
+                Continue to Subscription
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- FOOTER THYMELEAF FRAGMENT -->
+<div th:replace="~{fragments/footer :: footer}"></div>
+<script th:src="@{/js/custom-plan.js}"></script>
+<!-- REAL-TIME INTERACTIVE JS SCRIPT -->
+<script th:src="@{/js/plans.js}"></script>
+
+<script th:src="@{/js/navbar.js}"></script>
+</body>
+</html>

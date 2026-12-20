@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Food Menu | Sakshi Mess Admin</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/CSS/admin.css}">
+</head>
+<body class="admin-body">
+
+<div class="admin-layout">
+    <div th:replace="~{admin/fragments :: sidebar(${active})}"></div>
+
+    <main class="admin-main">
+        <div th:replace="~{admin/fragments :: topbar('Food menu')}"></div>
+        <div th:replace="~{admin/fragments :: alerts}"></div>
+
+        <section class="content-card">
+            <div class="section-heading">
+                <div>
+                    <h2>Menu items</h2>
+                    <p>Add, edit, and control what customers can order.</p>
+                </div>
+
+                <a class="button button-primary"
+                   th:href="@{/admin/foods/new}">
+                    <i class="fa-solid fa-plus"></i>
+                    Add food item
+                </a>
+            </div>
+
+            <form class="filter-bar" method="get"
+                  th:action="@{/admin/foods}">
+                <label class="search-field">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input name="q" th:value="${q}"
+                           placeholder="Search name, category, type...">
+                </label>
+                <button class="button button-dark" type="submit">Search</button>
+                <a class="button button-outline"
+                   th:href="@{/admin/foods}">Clear</a>
+            </form>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Food</th>
+                        <th>Category</th>
+                        <th>Type</th>
+                        <th>Price</th>
+                        <th>Availability</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="food : ${foods}">
+                        <td>
+                            <div class="food-cell">
+                                <img
+                                    th:src="${food.imageUrl != null and !food.imageUrl.isBlank()
+                                        ? food.imageUrl
+                                        : '/images/menu/veg-thali.png'}"
+                                    th:alt="${food.name}">
+                                <div>
+                                    <strong th:text="${food.name}">Food name</strong>
+                                    <small class="cell-sub"
+                                           th:text="${food.description}">
+                                        Description
+                                    </small>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td th:text="${food.category}">Lunch</td>
+                        <td th:text="${food.foodType}">Veg</td>
+
+                        <td class="strong"
+                            th:text="${'₹' + #numbers.formatDecimal(food.price, 1, 2)}">
+                            ₹0.00
+                        </td>
+
+                        <td>
+                            <form class="availability-form"
+                                  th:action="@{/admin/foods/{id}/availability(id=${food.id})}"
+                                  method="post">
+
+                                <input type="hidden" name="available"
+                                       th:value="${!food.available}">
+
+                                <button type="submit"
+                                        class="availability-toggle"
+                                        th:classappend="${food.available ? ' is-available' : ' is-unavailable'}">
+
+                                    <i th:class="${food.available
+                                        ? 'fa-solid fa-toggle-on'
+                                        : 'fa-solid fa-toggle-off'}"></i>
+
+                                    <span th:text="${food.available
+                                        ? 'Available' : 'Unavailable'}">
+                                        Available
+                                    </span>
+                                </button>
+                            </form>
+                        </td>
+
+                        <td>
+                            <div class="row-actions">
+                                <a class="icon-action edit"
+                                   th:href="@{/admin/foods/{id}/edit(id=${food.id})}"
+                                   title="Edit food"
+                                   aria-label="Edit food">
+                                    <i class="fa-solid fa-pen"></i>
+                                </a>
+
+                               <form th:action="@{/admin/foods/{id}/delete(id=${food.id})}"
+								      method="post"
+								      class="js-confirm-form"
+								      data-confirm-title="Delete food item"
+								      data-confirm-message="Are you sure you want to delete this food item?"
+								      data-confirm-button="Yes, continue">
+								
+								    <button type="submit" class="button button-danger">
+								        <i class="fa-solid fa-trash"></i> Delete
+								    </button>
+								</form>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(foods)}">
+                        <td colspan="6" class="empty-state">
+                            No food items found. Add your first item.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="admin-footer">Sakshi Mess Admin Console</footer>
+    </main>
+</div>
+
+</body>
+</html>

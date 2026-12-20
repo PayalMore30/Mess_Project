@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+ <link rel="stylesheet"
+          th:href="@{/CSS/style.css}">
+</head>
+
+<body>
+
+<!-- =====================================================
+     REUSABLE NAVIGATION BAR
+===================================================== -->
+
+<header class="navbar"
+        th:fragment="navbar">
+
+    <div class="nav-container">
+
+        <!-- Logo -->
+        <a th:href="@{/}" class="logo">
+
+            <div class="logo-icon">
+
+                <i class="fa-solid fa-utensils"></i>
+
+            </div>
+
+            <span>
+                Sakshi<span>Mess</span>
+            </span>
+
+        </a>
+
+
+        <!-- Navigation Menu -->
+        <nav class="nav-menu">
+
+            <a th:href="@{/}"
+               th:classappend="${activePage == 'home'} ? 'active'">
+
+                Home
+
+            </a>
+
+
+            <a th:href="@{/menu}"
+               th:classappend="${activePage == 'menu'} ? 'active'">
+
+                Menu
+
+            </a>
+
+
+            <a th:href="@{/plans}"
+               th:classappend="${activePage == 'plans'} ? 'active'">
+
+                Meal Plans
+
+            </a>
+
+
+            <a th:href="@{/about}"
+               th:classappend="${activePage == 'about'} ? 'active'">
+
+                About Us
+
+            </a>
+
+
+            <a th:href="@{/contact}"
+               th:classappend="${activePage == 'contact'} ? 'active'">
+
+                Contact
+
+            </a>
+
+        </nav>
+
+
+        <!-- Navigation Actions -->
+        <div class="nav-actions">
+
+            <!-- Anonymous / Guest View -->
+            <th:block sec:authorize="isAnonymous()">
+                <a th:href="@{/login}"
+                   class="login-btn">
+
+                    Login
+
+                </a>
+
+                <a th:href="@{/register}"
+                   class="register-btn">
+
+                    Register
+
+                </a>
+            </th:block>
+
+            <!-- Authenticated User View -->
+			<th:block sec:authorize="isAuthenticated()">
+                <a th:href="@{/admin}" sec:authorize="hasRole('ADMIN')" class="profile-btn">
+                    <span>Admin Panel</span>
+                </a>
+			    <a th:href="@{/profile}"
+			       class="profile-btn"
+			       sec:authorize="!hasRole('ADMIN')"
+			       th:classappend="${activePage == 'profile'} ? 'active'">
+			        <div class="profile-avatar">
+			            <i class="fa-solid fa-user"></i>
+			        </div>
+			        <span>Profile</span>
+			    </a>
+
+							
+                <form th:action="@{/logout}" method="post" class="logout-form">
+                    <button type="submit" class="logout-btn">Logout</button>
+                </form>
+			</th:block>
+
+            <!-- Cart Icon -->
+            <a th:href="@{/cart}"
+               class="cart-icon" sec:authorize="!hasRole('ADMIN')">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                <span id="cartCount">
+                    0
+                </span>
+
+            </a>
+
+        </div>
+
+
+        <!-- Mobile Menu Button -->
+        <button class="menu-toggle"
+                id="menuToggle">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+    </div>
+
+</header>
+<script th:src="@{/js/navbar.js}"></script>
+</body>
+</html>

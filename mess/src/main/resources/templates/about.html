@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SakshiMess | About Us</title>
+
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <!-- Common CSS -->
+
+    <link rel="stylesheet"
+          th:href="@{/CSS/navbar.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/CSS/footer.css}">
+
+
+    <!-- About Page CSS -->
+
+    <link rel="stylesheet"
+          th:href="@{/CSS/about.css}">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVIGATION BAR
+===================================================== -->
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+
+
+<!-- =====================================================
+     1. ABOUT HERO
+===================================================== -->
+
+<section class="about-hero">
+
+    <div class="about-hero-content">
+
+        <span class="about-tag">
+
+            <i class="fa-solid fa-bowl-food"></i>
+
+            ABOUT SakshiMess
+
+        </span>
+
+
+        <h1>
+
+            Good Food.
+
+            <span>Good Health. Good Life.</span>
+
+        </h1>
+
+
+        <p>
+
+            SakshiMess is the digital food ordering platform
+            created for customers of Sakshi Mess to easily
+            explore the menu, order fresh meals and manage
+            their food orders online.
+
+        </p>
+
+
+        <div class="about-hero-buttons">
+
+            <a th:href="@{/menu}" class="about-primary-btn">
+
+                Explore Our Menu
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+
+            <a th:href="@{/register}" class="about-secondary-btn">
+
+                Join SakshiMess
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     2. ABOUT SAKSHI MESS
+===================================================== -->
+
+<section class="about-mess-section">
+
+    <div class="about-container">
+
+
+        <div class="about-image">
+
+            <img
+                src="https://images.pexels.com/photos/32797056/pexels-photo-32797056.jpeg"
+                alt="Fresh Homemade Food">
+
+            <div class="experience-card">
+
+                <i class="fa-solid fa-utensils"></i>
+
+                <div>
+
+                    <strong>Fresh & Homemade</strong>
+
+                    <span>
+                        Meals prepared with care
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="about-content">
+
+            <span class="section-tag">
+                OUR STORY
+            </span>
+
+
+            <h2>
+                About Sakshi Mess
+            </h2>
+
+
+            <p>
+
+                Sakshi Mess provides fresh and delicious
+                meals for customers who are looking for
+                convenient and affordable food options.
+
+            </p>
+
+
+            <p>
+
+                SakshiMess is designed to make the Tiffine
+                Service easier and more convenient
+                for customers. Instead of depending only
+                on traditional ordering methods, customers
+                can browse the available food items online,
+                check prices, add meals to their cart and
+                place orders conveniently.
+
+            </p>
+
+
+            <p>
+
+                Our goal is to provide customers with a
+                simple digital platform while maintaining
+                the quality and convenience of the mess
+                food service.
+
+            </p>
+
+
+            <div class="about-points">
+
+                <div>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Freshly prepared meals
+
+                </div>
+
+
+                <div>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Affordable pricing
+
+                </div>
+
+
+                <div>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Easy online ordering
+
+                </div>
+
+
+                <div>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Convenient food management
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     3. OUR MISSION
+===================================================== -->
+
+<section class="mission-section">
+
+    <div class="about-container">
+
+        <div class="mission-content">
+
+            <span class="section-tag">
+                OUR MISSION
+            </span>
+
+
+            <h2>
+                Making Everyday Meals Easier
+            </h2>
+
+
+            <p>
+
+                Our mission is to connect Sakshi Mess
+                with its customers through a simple,
+                reliable and user-friendly online
+                platform.
+
+            </p>
+
+
+            <p>
+
+                SakshiMess helps customers discover
+                available meals, view food details,
+                check prices, add items to their cart
+                and place orders without unnecessary
+                complications.
+
+            </p>
+
+
+            <div class="mission-stat-grid">
+
+                <div class="mission-stat">
+
+                    <i class="fa-solid fa-utensils"></i>
+
+                    <strong>Fresh</strong>
+
+                    <span>Daily Meals</span>
+
+                </div>
+
+
+                <div class="mission-stat">
+
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                    <strong>Affordable</strong>
+
+                    <span>Food Prices</span>
+
+                </div>
+
+
+                <div class="mission-stat">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                    <strong>Easy</strong>
+
+                    <span>Online Ordering</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="mission-image">
+
+            <img
+                src="https://images.pexels.com/photos/8617361/pexels-photo-8617361.jpeg"
+                alt="Indian Thali">
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     4. WHY CHOOSE US
+===================================================== -->
+
+<section class="why-section">
+
+    <div class="about-container">
+
+
+        <div class="section-heading">
+
+            <span>
+                WHY SakshiMess?
+            </span>
+
+            <h2>
+                Why Choose SakshiMess?
+            </h2>
+
+            <p>
+                We focus on making your everyday food
+                ordering experience simple and convenient.
+            </p>
+
+        </div>
+
+
+        <div class="why-grid">
+
+
+            <div class="why-card">
+
+                <div class="why-icon">
+
+                    <i class="fa-solid fa-leaf"></i>
+
+                </div>
+
+                <h3>
+                    Fresh Food
+                </h3>
+
+                <p>
+
+                    Enjoy freshly prepared meals made
+                    using quality ingredients.
+
+                </p>
+
+            </div>
+
+
+            <div class="why-card">
+
+                <div class="why-icon">
+
+                    <i class="fa-solid fa-heart"></i>
+
+                </div>
+
+                <h3>
+                    Homemade Taste
+                </h3>
+
+                <p>
+
+                    Meals are prepared with a
+                    homemade-style approach.
+
+                </p>
+
+            </div>
+
+
+            <div class="why-card">
+
+                <div class="why-icon">
+
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                </div>
+
+                <h3>
+                    Affordable
+                </h3>
+
+                <p>
+
+                    Get delicious meals at prices
+                    suitable for regular customers.
+
+                </p>
+
+            </div>
+
+
+            <div class="why-card">
+
+                <div class="why-icon">
+
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+
+                </div>
+
+                <h3>
+                    Easy Ordering
+                </h3>
+
+                <p>
+
+                    Browse the menu and place your
+                    order from one convenient platform.
+
+                </p>
+
+            </div>
+
+
+            <div class="why-card">
+
+                <div class="why-icon">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                </div>
+
+                <h3>
+                    Simple Cart
+                </h3>
+
+                <p>
+
+                    Add multiple food items to your
+                    cart and review your order easily.
+
+                </p>
+
+            </div>
+
+
+            <div class="why-card">
+
+                <div class="why-icon">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                </div>
+
+                <h3>
+                    Convenient
+                </h3>
+
+                <p>
+
+                    Save time by viewing food options
+                    before placing your order.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     5. HOW MEALMATE HELPS
+===================================================== -->
+
+<section class="help-section">
+
+    <div class="about-container">
+
+
+        <div class="section-heading">
+
+            <span>
+                OUR PLATFORM
+            </span>
+
+            <h2>
+                How SakshiMess Helps You
+            </h2>
+
+            <p>
+                Everything you need for a convenient
+                mess food ordering experience.
+            </p>
+
+        </div>
+
+
+        <div class="help-grid">
+
+
+            <div class="help-item">
+
+                <div class="help-number">
+                    01
+                </div>
+
+                <div>
+
+                    <h3>
+                        Explore the Menu
+                    </h3>
+
+                    <p>
+                        View available breakfast, lunch,
+                        dinner and other food items.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="help-item">
+
+                <div class="help-number">
+                    02
+                </div>
+
+                <div>
+
+                    <h3>
+                        Check Food Details
+                    </h3>
+
+                    <p>
+                        Check the food name, description,
+                        category and Indian Rupee price.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="help-item">
+
+                <div class="help-number">
+                    03
+                </div>
+
+                <div>
+
+                    <h3>
+                        Add to Cart
+                    </h3>
+
+                    <p>
+                        Select your favorite meals and
+                        add them to your shopping cart.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="help-item">
+
+                <div class="help-number">
+                    04
+                </div>
+
+                <div>
+
+                    <h3>
+                        Place Your Order
+                    </h3>
+
+                    <p>
+                        Review your selected meals and
+                        continue to checkout.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     6. OUR VALUES
+===================================================== -->
+
+<section class="values-section">
+
+    <div class="about-container">
+
+
+        <div class="values-content">
+
+            <span class="section-tag">
+                OUR VALUES
+            </span>
+
+
+            <h2>
+                What We Believe In
+            </h2>
+
+
+            <p>
+
+                We believe that good food should be
+                accessible, convenient and enjoyable.
+                SakshiMess is built around the needs of
+                customers who depend on mess food for
+                their everyday meals.
+
+            </p>
+
+        </div>
+
+
+        <div class="values-grid">
+
+
+            <div class="value-card">
+
+                <i class="fa-solid fa-shield-heart"></i>
+
+                <h3>
+                    Quality
+                </h3>
+
+                <p>
+                    We value quality food and a
+                    good customer experience.
+                </p>
+
+            </div>
+
+
+            <div class="value-card">
+
+                <i class="fa-solid fa-hand-holding-heart"></i>
+
+                <h3>
+                    Care
+                </h3>
+
+                <p>
+                    Every customer should receive
+                    convenient and reliable service.
+                </p>
+
+            </div>
+
+
+            <div class="value-card">
+
+                <i class="fa-solid fa-user-check"></i>
+
+                <h3>
+                    Customer First
+                </h3>
+
+                <p>
+                    The platform is designed around
+                    customer convenience.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     7. CALL TO ACTION
+===================================================== -->
+
+<section class="about-cta">
+
+    <div class="about-cta-content">
+
+        <div class="cta-icon">
+
+            <i class="fa-solid fa-bowl-food"></i>
+
+        </div>
+
+
+        <h2>
+            Ready to Order Your Meal?
+        </h2>
+
+
+        <p>
+
+            Explore the Sakshi Mess menu and
+            find your favorite meal today.
+
+        </p>
+
+
+        <div class="cta-buttons">
+
+            <a th:href="@{/menu}"
+               class="about-cta-primary">
+
+                Explore Menu
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+
+            <a th:href="@{/register}"
+               class="about-cta-secondary">
+
+                Create Account
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+
+
+<!-- Navbar JavaScript -->
+
+<script th:src="@{/js/script.js}"></script>
+
+<script th:src="@{/js/navbar.js}"></script>
+</body>
+
+</html>

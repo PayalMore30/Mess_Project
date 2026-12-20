@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sakshi Mess - Order Receipt</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #f3f5f8;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #263238;
+        }
+
+        .receipt-container {
+            max-width: 850px;
+            margin: auto;
+            background: #ffffff;
+            padding: 45px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .receipt-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid #eeeeee;
+        }
+
+        .brand h1 {
+            margin: 0;
+            color: #e87532;
+            font-size: 30px;
+            letter-spacing: 1px;
+        }
+
+        .brand p {
+            margin-top: 7px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .receipt-title {
+            text-align: right;
+        }
+
+        .receipt-title h2 {
+            margin: 0;
+            font-size: 23px;
+        }
+
+        .delivered-badge {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 7px 13px;
+            background: #e6f7ed;
+            color: #16834b;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .section {
+            margin-top: 28px;
+        }
+
+        .section h3 {
+            margin: 0 0 15px;
+            font-size: 16px;
+            color: #e87532;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px 30px;
+        }
+
+        .detail label {
+            display: block;
+            margin-bottom: 5px;
+            color: #888;
+            font-size: 12px;
+        }
+
+        .detail strong {
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .items-table th {
+            background: #fff3eb;
+            color: #a84f1d;
+            text-align: left;
+            padding: 13px;
+            font-size: 13px;
+        }
+
+        .items-table td {
+            padding: 14px 13px;
+            border-bottom: 1px solid #eeeeee;
+            font-size: 13px;
+        }
+
+        .text-right {
+            text-align: right !important;
+        }
+
+        .amount-section {
+            width: 320px;
+            max-width: 100%;
+            margin: 25px 0 0 auto;
+        }
+
+        .amount-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 9px 0;
+            font-size: 14px;
+        }
+
+        .grand-total {
+            margin-top: 8px;
+            padding: 15px 0;
+            border-top: 2px solid #e87532;
+            font-size: 19px;
+            font-weight: bold;
+            color: #e87532;
+        }
+
+        .payment-info {
+            margin-top: 25px;
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .payment-info p {
+            margin: 5px 0;
+            font-size: 13px;
+        }
+
+        .thank-you {
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px dashed #cccccc;
+            text-align: center;
+        }
+
+        .thank-you h3 {
+            margin-bottom: 8px;
+            color: #e87532;
+        }
+
+        .thank-you p {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .receipt-actions {
+            max-width: 850px;
+            margin: 20px auto;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .receipt-actions button {
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .print-btn {
+            background: #e87532;
+            color: white;
+        }
+
+        .back-btn {
+            background: #e7ebf0;
+            color: #333;
+        }
+
+        .receipt-actions button:hover {
+            opacity: 0.85;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 12px 8px;
+            }
+
+            .receipt-container {
+                padding: 22px 15px;
+            }
+
+            .receipt-header {
+                flex-direction: column;
+            }
+
+            .receipt-title {
+                text-align: left;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .items-table th,
+            .items-table td {
+                padding: 10px 7px;
+                font-size: 12px;
+            }
+
+            .receipt-actions {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+
+            .receipt-container {
+                max-width: 100%;
+                padding: 20px;
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            .receipt-actions {
+                display: none !important;
+            }
+
+            @page {
+                size: A4;
+                margin: 12mm;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="receipt-container">
+
+    <!-- Header -->
+    <div class="receipt-header">
+
+        <div class="brand">
+            <h1>SAKSHI MESS</h1>
+            <p>Fresh Food | Quality Service</p>
+            <p>Thank you for choosing Sakshi Mess.</p>
+        </div>
+
+        <div class="receipt-title">
+            <h2>ORDER RECEIPT</h2>
+            <span class="delivered-badge">ORDER DELIVERED</span>
+        </div>
+
+    </div>
+
+    <!-- Order Details -->
+    <div class="section">
+
+        <h3>Order Information</h3>
+
+        <div class="details-grid">
+
+            <div class="detail">
+                <label>Order ID</label>
+                <strong th:text="${'#' + order.id}">#1001</strong>
+            </div>
+
+            <div class="detail">
+                <label>Order Date & Time</label>
+                <strong th:text="${order.createdAt != null
+                    ? #temporals.format(order.createdAt, 'dd MMM yyyy, hh:mm a')
+                    : 'Not available'}">04 Nov 2026</strong>
+            </div>
+
+            <div class="detail">
+                <label>Order Status</label>
+                <strong th:text="${order.orderStatus}">DELIVERED</strong>
+            </div>
+
+            <div class="detail">
+                <label>Payment Method</label>
+                <strong th:text="${order.paymentMethod}">UPI</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Customer Details -->
+    <div class="section">
+
+        <h3>Customer Information</h3>
+
+        <div class="details-grid">
+
+            <div class="detail">
+                <label>Customer Name</label>
+                <strong th:text="${order.customerName}">Customer Name</strong>
+            </div>
+
+            <div class="detail">
+                <label>Mobile Number</label>
+                <strong th:text="${order.phone}">Mobile</strong>
+            </div>
+
+            <div class="detail">
+                <label>Email</label>
+                <strong th:text="${order.email}">Email</strong>
+            </div>
+
+            <div class="detail">
+                <label>Delivery Address</label>
+                <strong th:text="${order.address + ', ' + order.city + ' - ' + order.pincode}">
+                    Address
+                </strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Ordered Items -->
+    <div class="section">
+
+        <h3>Ordered Items</h3>
+
+        <table class="items-table">
+
+            <thead>
+                <tr>
+                    <th>Food Item</th>
+                    <th class="text-right">Quantity</th>
+                    <th class="text-right">Price</th>
+                    <th class="text-right">Amount</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="item : ${order.items}">
+
+                    <td th:text="${item.name}">Food Item</td>
+
+                    <td class="text-right"
+                        th:text="${item.quantity}">2</td>
+
+                    <td class="text-right"
+                        th:text="${'₹' + #numbers.formatDecimal(item.price, 1, 2)}">
+                        ₹20.00
+                    </td>
+
+                    <td class="text-right"
+                        th:text="${'₹' + #numbers.formatDecimal(item.price * item.quantity, 1, 2)}">
+                        ₹40.00
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Bill Summary -->
+    <div class="amount-section">
+
+        <div class="amount-row">
+            <span>Subtotal</span>
+            <strong th:text="${'₹' + #numbers.formatDecimal(order.subtotal, 1, 2)}">
+                ₹100.00
+            </strong>
+        </div>
+
+        <div class="amount-row">
+            <span>Delivery Charge</span>
+            <strong th:text="${'₹' + #numbers.formatDecimal(order.deliveryCharge, 1, 2)}">
+                ₹20.00
+            </strong>
+        </div>
+
+        <div class="amount-row grand-total">
+            <span>Grand Total</span>
+            <span th:text="${'₹' + #numbers.formatDecimal(order.totalAmount, 1, 2)}">
+                ₹120.00
+            </span>
+        </div>
+
+    </div>
+
+    <!-- Payment Details -->
+    <div class="payment-info">
+
+        <div>
+            <p><strong>Payment Method</strong></p>
+            <p th:text="${order.paymentMethod}">UPI</p>
+        </div>
+
+        <div>
+            <p><strong>Payment Status</strong></p>
+            <p th:text="${order.paymentStatus}">PAID</p>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="thank-you">
+
+        <h3>Thank You for Ordering!</h3>
+
+        <p>
+            We appreciate your trust in Sakshi Mess.
+            We hope you enjoyed your meal.
+        </p>
+
+        <p>Visit us again!</p>
+
+    </div>
+
+</div>
+
+<!-- Action Buttons -->
+<div class="receipt-actions">
+
+    <button class="print-btn" onclick="window.print()">
+        Download / Print Receipt
+    </button>
+
+    <button class="back-btn" onclick="window.history.back()">
+        Back to Orders
+    </button>
+
+</div>
+
+</body>
+</html>

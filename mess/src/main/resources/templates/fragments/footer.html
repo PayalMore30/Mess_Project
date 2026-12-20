@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+ <link rel="stylesheet"
+          th:href="@{/CSS/style.css}">
+</head>
+
+<body>
+
+<!-- =====================================================
+     REUSABLE FOOTER
+===================================================== -->
+
+<footer class="footer"
+        th:fragment="footer">
+
+    <div class="footer-grid">
+
+
+        <!-- About -->
+        <div class="footer-about">
+
+            <a th:href="@{/}"
+               class="footer-logo">
+
+                <i class="fa-solid fa-utensils"></i>
+
+                SakshiMess
+
+            </a>
+
+
+            <p>
+
+                Your trusted mess food service
+                providing fresh, hygienic and affordable
+                homemade-style meals.
+
+            </p>
+
+
+            <div class="social-links">
+
+                <a href="#">
+
+                    <i class="fa-brands fa-facebook-f"></i>
+
+                </a>
+
+
+                <a href="#">
+
+                    <i class="fa-brands fa-instagram"></i>
+
+                </a>
+
+
+                <a href="#">
+
+                    <i class="fa-brands fa-twitter"></i>
+
+                </a>
+
+
+                <a href="#">
+
+                    <i class="fa-brands fa-youtube"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Quick Links -->
+        <div>
+
+            <h3>Quick Links</h3>
+
+            <a th:href="@{/}">
+                Home
+            </a>
+
+            <a th:href="@{/menu}">
+                Menu
+            </a>
+
+            <a th:href="@{/plans}">
+                Meal Plans
+            </a>
+
+            <a th:href="@{/about}">
+                About Us
+            </a>
+
+        </div>
+
+
+        <!-- Customer -->
+        <div>
+
+            <h3>Customer</h3>
+
+            <a th:href="@{/login}">
+                Login
+            </a>
+
+            <a th:href="@{/register}">
+                Register
+            </a>
+
+            <a th:href="@{/cart}">
+                My Cart
+            </a>
+
+            <a th:href="@{/orders}">
+                My Orders
+            </a>
+
+        </div>
+
+
+        <!-- Contact -->
+        <div>
+
+            <h3>Contact Us</h3>
+
+
+            <p>
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                Satara, Maharashtra, India
+
+            </p>
+
+
+            <p>
+
+                <i class="fa-solid fa-phone"></i>
+
+                +91 9881029254
+
+            </p>
+
+
+            <p>
+
+                <i class="fa-solid fa-envelope"></i>
+
+                support@SakshiMess.com
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+
+        <p>
+
+            © 2026 SakshiMess.
+            All Rights Reserved.
+
+        </p>
+
+
+        <div class="footer-bottom-links">
+
+            <a href="#">
+                Privacy Policy
+            </a>
+
+            <a href="#">
+                Terms & Conditions
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

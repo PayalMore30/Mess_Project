@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | Sakshi Mess</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/profile.css}">
+    <script th:src="@{/js/profile.js}" defer></script>
+</head>
+
+<body>
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a th:href="@{/}" class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+            <span>Sakshi<span>Mess</span></span>
+        </a>
+
+        <p class="nav-heading">ACCOUNT MENU</p>
+
+        <button type="button" class="nav-button active"
+                data-view="profileView">
+            <i class="fa-regular fa-user"></i> My Profile
+        </button>
+
+        <button type="button" class="nav-button"
+                data-view="ordersView">
+            <i class="fa-solid fa-box-open"></i> My Orders
+            <span class="nav-count" th:text="${totalOrders}">0</span>
+        </button>
+        
+        <button type="button" class="nav-button"
+		        data-view="subscriptionsView">
+		
+		    <i class="fa-solid fa-calendar-check"></i>
+		    My Subscriptions
+		
+		    <span class="nav-count"
+		          th:text="${totalSubscriptions}">0</span>
+		</button>
+
+        <a th:href="@{/menu}" class="nav-link">
+            <i class="fa-solid fa-book-open"></i> Browse Food
+        </a>
+
+        <a th:href="@{/cart}" class="nav-link">
+            <i class="fa-solid fa-cart-shopping"></i> My Cart
+        </a>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-badge-icon">🍲</div>
+                <h3>Craving Something?</h3>
+                <p>Check out our fresh daily special homemade meals.</p>
+                <a th:href="@{/menu}">Explore Menu →</a>
+            </div>
+
+            <form th:action="@{/logout}" method="post">
+                <button class="logout-button" type="submit">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="small-label">SAKSHI MESS / DASHBOARD</p>
+                <h1 id="pageTitle">My Profile</h1>
+            </div>
+
+            <div class="user-chip">
+                <div class="avatar"
+                     th:text="${#strings.substring(user.fullName, 0, 1)}">U</div>
+                <div>
+                    <strong th:text="${user.fullName}">User</strong>
+                    <span>Verified Customer</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+
+            <!-- Permanent Alert Messages (Will not auto-dismiss) -->
+            <div th:if="${successMessage}" class="alert success">
+                <i class="fa-solid fa-circle-check"></i>
+                <span th:text="${successMessage}"></span>
+            </div>
+
+            <div th:if="${errorMessage}" class="alert error">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span th:text="${errorMessage}"></span>
+            </div>
+
+            <div th:if="${profileError}" class="alert error">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span th:text="${profileError}"></span>
+            </div>
+
+            <!-- VIEW 1: PROFILE -->
+            <section id="profileView" class="view-section">
+
+                <div class="section-intro">
+                    <div>
+                        <p class="small-label">WELCOME BACK</p>
+                        <h2>Hello, <span th:text="${user.fullName}">User</span>!</h2>
+                        <p>Manage your delivery details and track your meal subscriptions in one place.</p>
+                    </div>
+                    <div class="intro-illustration">
+                        <i class="fa-solid fa-bowl-food"></i>
+                    </div>
+                </div>
+
+                <div class="profile-card">
+                    <div class="profile-card-heading">
+                        <div class="large-avatar"
+                             th:text="${#strings.substring(user.fullName, 0, 1)}">
+                            U
+                        </div>
+
+                        <div class="profile-heading-text">
+                            <h3 th:text="${user.fullName}">User Name</h3>
+                            <p th:text="${user.email}">user@example.com</p>
+                            <span class="member-badge"><i class="fa-solid fa-shield-check"></i> Sakshi Mess Member</span>
+                        </div>
+
+                        <button type="button" id="editProfileButton"
+                                class="outline-button">
+                            <i class="fa-solid fa-pen-to-square"></i> Edit Profile
+                        </button>
+                    </div>
+
+                    <!-- Read-only profile details -->
+                    <div id="profileDetails" class="profile-details">
+                        <div class="detail-item">
+                            <span>Full Name</span>
+                            <strong th:text="${user.fullName}">User</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Email Address</span>
+                            <strong th:text="${user.email}">Email</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Mobile Number</span>
+                            <strong th:text="${user.mobile}">Mobile</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>City</span>
+                            <strong th:text="${user.city != null and !#strings.isEmpty(user.city)
+                                ? user.city : 'Not provided'}">City</strong>
+                        </div>
+
+                        <div class="detail-item full-width">
+                            <span>Delivery Address</span>
+                            <strong th:text="${user.address != null and !#strings.isEmpty(user.address)
+                                ? user.address : 'Not provided'}">Address</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>PIN Code</span>
+                            <strong th:text="${user.pincode != null and !#strings.isEmpty(user.pincode)
+                                ? user.pincode : 'Not provided'}">PIN Code</strong>
+                        </div>
+                    </div>
+
+                    <!-- Hidden until Edit Profile is clicked -->
+                    <form id="profileEditForm"
+                          class="profile-edit-form"
+                          th:action="@{/profile/update}"
+                          method="post"
+                          hidden>
+
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label for="fullName">Full Name</label>
+                                <input id="fullName" name="fullName"
+                                       th:value="${user.fullName}"
+                                       maxlength="100" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label>Email Address</label>
+                                <input type="email" th:value="${user.email}"
+                                       readonly>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="mobile">Mobile Number</label>
+                                <input id="mobile" name="mobile"
+                                       type="tel" th:value="${user.mobile}"
+                                       pattern="[0-9]{10}" maxlength="10"
+                                       required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="city">City</label>
+                                <input id="city" name="city"
+                                       th:value="${user.city}">
+                            </div>
+
+                            <div class="form-field full-width">
+                                <label for="address">Address</label>
+                                <textarea id="address" name="address"
+                                          rows="2"
+                                          th:text="${user.address}"></textarea>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="pincode">PIN Code</label>
+                                <input id="pincode" name="pincode"
+                                       type="text" th:value="${user.pincode}"
+                                       pattern="[0-9]{6}" maxlength="6">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="cancelEditButton"
+                                    class="outline-button">Cancel</button>
+                            <button type="submit" class="primary-button">
+                                Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="profile-bottom">
+                    <div>
+                        <div class="bottom-icon">
+                            <i class="fa-solid fa-box-archive"></i>
+                        </div>
+                        <div>
+                            <strong>Order History</strong>
+                            <p>Track or review your previous meal purchases.</p>
+                        </div>
+                    </div>
+
+                    <button type="button" class="text-button"
+                            data-view="ordersView">
+                        View My Orders →
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- VIEW 2: ORDER LIST -->
+            <section id="ordersView" class="view-section" hidden>
+
+                <div class="section-heading">
+                    <div>
+                        <p class="small-label">ORDER HISTORY</p>
+                        <h2>My Orders</h2>
+                        <p>Select any order card to see its full progress and details.</p>
+                    </div>
+
+                    <span class="order-count"
+                          th:text="${totalOrders} + ' orders'">0 orders</span>
+                </div>
+
+                <div th:if="${#lists.isEmpty(orders)}" class="empty-state">
+                    <div class="empty-emoji">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                    </div>
+                    <h3>No orders placed yet</h3>
+                    <p>Your active and past meal orders will appear right here once you order food.</p>
+                    <a th:href="@{/menu}" class="primary-button">
+                        Browse Food Menu
+                    </a>
+                </div>
+
+                <div class="order-list"
+                     th:unless="${#lists.isEmpty(orders)}">
+
+                    <article class="order-summary"
+                             th:each="order : ${orders}">
+
+                        <button type="button"
+                                class="order-open-button"
+                                th:attr="data-order-id=${order.id}">
+
+                            <div class="order-image-stack">
+                                <div th:each="item, stat : ${order.items}"
+                                     th:if="${stat.index < 2}">
+                                    <img th:if="${item.imageUrl != null
+                                                and !#strings.isEmpty(item.imageUrl)}"
+                                         th:src="@{${item.imageUrl}}"
+                                         th:alt="${item.name}">
+
+                                    <div class="image-placeholder"
+                                         th:unless="${item.imageUrl != null
+                                                    and !#strings.isEmpty(item.imageUrl)}">
+                                        🍛
+                                    </div>
+                                </div>
+
+                                <div class="image-placeholder"
+                                     th:if="${#lists.isEmpty(order.items)}">
+                                    🍽️
+                                </div>
+                            </div>
+
+                            <div class="order-summary-info">
+                                <h3 th:if="${!#lists.isEmpty(order.items)}"
+                                    th:text="${order.items[0].name
+                                      + (order.items.size() > 1
+                                        ? ' +' + (order.items.size() - 1) + ' more'
+                                        : '')}">
+                                    Food Name
+                                </h3>
+
+                                <h3 th:if="${#lists.isEmpty(order.items)}">
+                                    Order details
+                                </h3>
+
+                                <p>
+                                    Order #<span th:text="${order.id}">1</span>
+                                </p>
+                            </div>
+
+                            <span class="status-badge"
+                                  th:classappend="${order.orderStatus != null
+                                    and #strings.equalsIgnoreCase(order.orderStatus, 'DELIVERED')
+                                    ? ' delivered' : ''}"
+                                  th:text="${order.orderStatus}">
+                                CONFIRMED
+                            </span>
+
+                            <span class="open-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+                        </button>
+
+                    </article>
+                </div>
+
+            </section>
+            
+<!-- VIEW 3: MY SUBSCRIPTIONS -->
+<section id="subscriptionsView"
+         class="view-section"
+         hidden>
+         <div th:if="${successMessage}"
+     class="alert alert-success"
+     th:text="${successMessage}">
+</div>
+
+<div th:if="${errorMessage}"
+     class="alert alert-danger"
+     th:text="${errorMessage}">
+</div>
+
+    <div class="section-heading">
+        <div>
+            <p class="small-label">SUBSCRIPTION MANAGEMENT</p>
+            <h2>My Subscriptions</h2>
+            <p>View your current plans, payment details and subscription history.</p>
+        </div>
+
+        <span class="order-count"
+              th:text="${totalSubscriptions} + ' subscriptions'">
+            0 subscriptions
+        </span>
+    </div>
+
+    <!-- No subscriptions -->
+    <div th:if="${#lists.isEmpty(subscriptions)}"
+         class="empty-state">
+
+        <div class="empty-emoji">
+            <i class="fa-solid fa-calendar-xmark"></i>
+        </div>
+
+        <h3>No subscriptions yet</h3>
+
+        <p>
+            You haven't subscribed to any meal plans.
+            Explore our subscription plans to enjoy fresh homemade meals.
+        </p>
+
+        <a th:href="@{/plans}" class="primary-button">
+            <i class="fa-solid fa-utensils"></i>
+            Explore Subscription Plans
+        </a>
+    </div>
+
+    <!-- Subscription cards -->
+    <div class="subscription-list"
+         th:unless="${#lists.isEmpty(subscriptions)}">
+
+        <article class="subscription-card"
+                 th:each="subscription : ${subscriptions}">
+
+            <!-- Card Header -->
+            <div class="subscription-card-header">
+
+                <div class="subscription-plan-icon">
+                    <i class="fa-solid fa-bowl-food"></i>
+                </div>
+
+                <div class="subscription-plan-info">
+                    <span class="small-label">SUBSCRIPTION PLAN</span>
+
+                    <h3 th:text="${subscription.planName}">
+                        Daily Lunch
+                    </h3>
+
+                    <p>
+                        Subscription ID:
+                        <strong th:text="${subscription.subscriptionCode}">
+                            SUB001
+                        </strong>
+                    </p>
+                    
+                    
+                </div>
+                <!-- Remaining Subscription Days -->
+
+<div class="subscription-remaining"
+     th:if="${subscription.subscriptionStatus != null
+         and #strings.equalsIgnoreCase(subscription.subscriptionStatus, 'ACTIVE')
+         and subscription.endDate != null
+         and subscription.endDate.isAfter(T(java.time.LocalDate).now())}">
+
+    <i class="fa-regular fa-clock"></i>
+
+    <span th:with="daysLeft=${T(java.time.temporal.ChronoUnit).DAYS.between(
+                    T(java.time.LocalDate).now(),
+                    subscription.endDate)}">
+
+        <strong th:text="${daysLeft == 1
+            ? 'Only 1 day left'
+            : 'Only ' + daysLeft + ' days left'}">
+        </strong>
+
+        until your subscription ends!
+    </span>
+
+</div>
+
+                <span class="subscription-status"
+                      th:classappend="${
+                        subscription.subscriptionStatus != null
+                        and #strings.equalsIgnoreCase(
+                            subscription.subscriptionStatus, 'ACTIVE')
+                        ? ' status-active'
+                        : (#strings.equalsIgnoreCase(
+                            subscription.subscriptionStatus, 'EXPIRED')
+                            ? ' status-expired'
+                            : (#strings.equalsIgnoreCase(
+                                subscription.subscriptionStatus, 'CANCELLED')
+                                ? ' status-cancelled'
+                                : ' status-pending'))
+                      }"
+                      th:text="${subscription.subscriptionStatus}">
+                    ACTIVE
+                </span>
+
+            </div>
+
+            <!-- Plan Details -->
+            <div class="subscription-details-grid">
+
+                <div class="subscription-detail">
+                    <span>Duration</span>
+                    <strong th:text="${subscription.duration}">
+                        Monthly
+                    </strong>
+                </div>
+
+                <div class="subscription-detail">
+                    <span>Food Preference</span>
+                    <strong th:text="${subscription.diet}">
+                        Pure Veg
+                    </strong>
+                </div>
+
+                <div class="subscription-detail">
+                    <span>Dining Type</span>
+                    <strong th:text="${subscription.diningType}">
+                        Home Delivery
+                    </strong>
+                </div>
+
+                <div class="subscription-detail">
+                    <span>Payment Status</span>
+                    <strong th:text="${subscription.paymentStatus}">
+                        PAID
+                    </strong>
+                </div>
+
+                <div class="subscription-detail">
+                    <span>Start Date</span>
+                    <strong th:text="${
+                        subscription.startDate != null
+                        ? #temporals.format(subscription.startDate, 'dd MMM yyyy')
+                        : 'Not available'
+                    }">
+                        10 Nov 2026
+                    </strong>
+                </div>
+
+                <div class="subscription-detail">
+                    <span>End Date</span>
+                    <strong th:text="${
+                        subscription.endDate != null
+                        ? #temporals.format(subscription.endDate, 'dd MMM yyyy')
+                        : 'Not available'
+                    }">
+                        09 Dec 2026
+                    </strong>
+                </div>
+
+            </div>
+        
+
+            <!-- Delivery Address -->
+            <div class="subscription-address"
+                 th:if="${subscription.deliveryAddress != null
+                         and !#strings.isEmpty(subscription.deliveryAddress)}">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                <div>
+                    <span>Delivery Address</span>
+                    <strong th:text="${subscription.deliveryAddress}">
+                        Customer Address
+                    </strong>
+                </div>
+
+            </div>
+
+            <!-- Special Notes -->
+            <div class="subscription-notes"
+                 th:if="${subscription.specialNotes != null
+                         and !#strings.isEmpty(subscription.specialNotes)}">
+
+                <span>Special Instructions</span>
+                <p th:text="${subscription.specialNotes}">
+                    Special instructions
+                </p>
+
+            </div>
+
+            <!-- Price Summary -->
+            <div class="subscription-price-section">
+
+                <div>
+                    <span>Base Price</span>
+                    <strong>
+                        ₹<span th:text="${subscription.basePrice != null
+                            ? #numbers.formatDecimal(subscription.basePrice, 1, 2)
+                            : '0.00'}">0.00</span>
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Delivery Charge</span>
+                    <strong>
+                        ₹<span th:text="${subscription.deliveryCharge != null
+                            ? #numbers.formatDecimal(subscription.deliveryCharge, 1, 2)
+                            : '0.00'}">0.00</span>
+                    </strong>
+                </div>
+
+                <div class="subscription-total">
+                    <span>Total Subscription Amount</span>
+                    <strong>
+                        ₹<span th:text="${subscription.totalPrice != null
+                            ? #numbers.formatDecimal(subscription.totalPrice, 1, 2)
+                            : '0.00'}">0.00</span>
+                    </strong>
+                </div>
+
+            </div>
+
+            <div class="subscription-created"
+                 th:if="${subscription.createdAt != null}">
+
+                <i class="fa-regular fa-clock"></i>
+
+                Subscribed on
+                <span th:text="${#temporals.format(
+                    subscription.createdAt, 'dd MMM yyyy, hh:mm a')}">
+                    10 Nov 2026
+                </span>
+                
+                    <!-- SUBSCRIPTION ACTIONS -->
+<div class="subscription-actions">
+
+    <!-- RENEW BUTTON -->
+    <form th:action="@{/subscriptions/renew}" method="post">
+        <input type="hidden"
+               name="subscriptionCode"
+               th:value="${subscription.subscriptionCode}">
+
+        <button type="submit"
+                class="subscription-action-btn renew-btn"
+                th:disabled="${subscription.paymentStatus == null
+                    or !#strings.equalsIgnoreCase(subscription.paymentStatus, 'PAID')
+                    or #strings.equalsIgnoreCase(subscription.subscriptionStatus, 'DELETED')}">
+
+            <i class="fa-solid fa-rotate"></i>
+            Renew Plan
+        </button>
+    </form>
+
+
+    <form th:action="@{/subscriptions/cancel}"
+      method="post"
+      class="cancel-subscription-form">
+
+    <input type="hidden"
+           name="subscriptionCode"
+           th:value="${subscription.subscriptionCode}">
+
+    <button type="submit"
+            class="subscription-action-btn cancel-btn"
+            th:disabled="${subscription.subscriptionStatus == null
+                or !#strings.equalsIgnoreCase(
+                    subscription.subscriptionStatus, 'ACTIVE')}">
+        Cancel Plan
+    </button>
+</form>
+
+
+   
+</div>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+            
+            
+
+            <!-- VIEW 3: INDIVIDUAL ORDER DETAILS -->
+            <section th:each="order : ${orders}"
+                     th:id="'orderDetail-' + ${order.id}"
+                     class="view-section order-detail-view"
+                     hidden>
+
+                <button type="button" class="back-button"
+                        data-view="ordersView">
+                    <i class="fa-solid fa-arrow-left"></i> Back to My Orders
+                </button>
+
+                <div class="section-heading detail-page-heading">
+                    <div>
+                        <p class="small-label">ORDER OVERVIEW</p>
+                        <h2>Order #<span th:text="${order.id}">1</span></h2>
+                        <p>Review your meal items, tracking progress, or share feedback.</p>
+                    </div>
+
+                    <span class="status-badge"
+                          th:text="${order.orderStatus}">CONFIRMED</span>
+                </div>
+                <a th:if="${order.orderStatus == 'DELIVERED'}"
+				   th:href="@{/orders/{id}/receipt(id=${order.id})}"
+				   class="download-receipt-btn">
+				
+				    <i class="fa-solid fa-file-invoice"></i>
+				    Download Receipt
+				
+				</a>
+
+<span th:if="${order.orderStatus != 'DELIVERED'}"
+      class="receipt-pending">
+    Receipt available after delivery
+</span>
+                <!-- Order progress -->
+                <div class="detail-panel tracking-panel">
+                    <h3>Order Progress Status</h3>
+
+                    <div th:if="${order.orderStatus != null
+                        and #strings.equalsIgnoreCase(order.orderStatus, 'CANCELLED')}"
+                        class="cancelled-notice">
+                        <strong><i class="fa-solid fa-circle-xmark"></i> Order Cancelled</strong>
+                        <p th:text="${order.cancellationReason != null
+                            ? order.cancellationReason : 'This order was cancelled.'}">
+                            Cancellation reason
+                        </p>
+                        <p th:if="${order.cancelledAt != null}">
+                            Cancelled on:
+                            <span th:text="${#temporals.format(
+                                order.cancelledAt, 'dd MMM yyyy, hh:mm a')}"></span>
+                        </p>
+                    </div>
+
+                    <div th:unless="${order.orderStatus != null
+                        and #strings.equalsIgnoreCase(order.orderStatus, 'CANCELLED')}"
+                        class="tracking-steps">
+
+                        <div class="tracking-step"
+                             th:classappend="${order.orderStatus != null
+                                and !#strings.equalsIgnoreCase(order.orderStatus, 'CONFIRMED')
+                                ? ' completed' : ' current'}">
+                            <span class="step-dot">1</span>
+                            <span>Confirmed</span>
+                        </div>
+
+                        <div class="tracking-step"
+                             th:classappend="${order.orderStatus != null
+                                and (#strings.equalsIgnoreCase(order.orderStatus, 'PREPARING')
+                                or #strings.equalsIgnoreCase(order.orderStatus, 'OUT_FOR_DELIVERY')
+                                or #strings.equalsIgnoreCase(order.orderStatus, 'DELIVERED'))
+                                ? ' completed' : ''}">
+                            <span class="step-dot">2</span>
+                            <span>Preparing</span>
+                        </div>
+
+                        <div class="tracking-step"
+                             th:classappend="${order.orderStatus != null
+                                and (#strings.equalsIgnoreCase(order.orderStatus, 'OUT_FOR_DELIVERY')
+                                or #strings.equalsIgnoreCase(order.orderStatus, 'DELIVERED'))
+                                ? ' completed' : ''}">
+                            <span class="step-dot">3</span>
+                            <span>Out for Delivery</span>
+                        </div>
+
+                        <div class="tracking-step"
+                             th:classappend="${order.orderStatus != null
+                                and #strings.equalsIgnoreCase(order.orderStatus, 'DELIVERED')
+                                ? ' completed' : ''}">
+                            <span class="step-dot">4</span>
+                            <span>Delivered</span>
+                        </div>
+                    </div>
+
+                    <p class="tracking-note">
+                        Current live status:
+                        <strong th:text="${order.orderStatus}">CONFIRMED</strong>
+                    </p>
+                </div>
+                
+                <!-- Cancellation option -->
+                <div class="detail-panel cancellation-panel"
+                     th:if="${order.orderStatus != null
+                       and #strings.equalsIgnoreCase(order.orderStatus, 'CONFIRMED')}">
+
+                    <h3>Need to cancel this order?</h3>
+                    <p>You can cancel your order anytime while it is still in confirmed state.</p>
+
+                    <form th:action="@{/orders/cancel}"
+                          method="post"
+                          class="cancel-form">
+
+                        <input type="hidden" name="orderId"
+                               th:value="${order.id}">
+
+                        <div class="form-field">
+                            <label>Reason for cancellation</label>
+                            <select name="cancellationReason" required>
+                                <option value="">Select a reason</option>
+                                <option value="Ordered by mistake">Ordered by mistake</option>
+                                <option value="Selected wrong food items">Selected wrong food items</option>
+                                <option value="Incorrect delivery address">Incorrect delivery address</option>
+                                <option value="Long waiting time">Long waiting time</option>
+                                <option value="Changed my mind">Changed my mind</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="cancel-button">
+                            Cancel This Order
+                        </button>
+                    </form>
+                </div>
+
+                <div class="detail-panel">
+                    <div class="detail-panel-heading">
+                        <h3>Items in this order</h3>
+                        <span th:text="${order.items.size()} + ' items'">0 items</span>
+                    </div>
+
+                    <div class="detail-food-list">
+                        <article class="detail-food"
+                                 th:each="item : ${order.items}">
+
+                            <img th:if="${item.imageUrl != null
+                                         and !#strings.isEmpty(item.imageUrl)}"
+                                 th:src="@{${item.imageUrl}}"
+                                 th:alt="${item.name}">
+
+                            <div class="image-placeholder detail-placeholder"
+                                 th:unless="${item.imageUrl != null
+                                            and !#strings.isEmpty(item.imageUrl)}">
+                                🍛
+                            </div>
+
+                            <div class="detail-food-info">
+                                <h4 th:text="${item.name}">Food Name</h4>
+                                <p>Quantity: <span th:text="${item.quantity}">1</span></p>
+                                <p>Price per item:
+                                    ₹<span th:text="${#numbers.formatDecimal(
+                                        item.price, 1, 2)}">0.00</span>
+                                </p>
+                            </div>
+
+                            <strong class="food-total">
+                                ₹<span th:text="${#numbers.formatDecimal(
+                                    item.price * item.quantity, 1, 2)}">0.00</span>
+                            </strong>
+                        </article>
+                    </div>
+
+                    <div class="bill-details">
+                        <div>
+                            <span>Items Subtotal</span>
+                            <strong>₹<span th:text="${#numbers.formatDecimal(
+                                order.subtotal, 1, 2)}">0.00</span></strong>
+                        </div>
+                        <div>
+                            <span>Delivery Charge</span>
+                            <strong>₹<span th:text="${#numbers.formatDecimal(
+                                order.deliveryCharge, 1, 2)}">0.00</span></strong>
+                        </div>
+                        <div class="bill-total">
+                            <span>Total Amount Paid</span>
+                            <strong>₹<span th:text="${#numbers.formatDecimal(
+                                order.totalAmount, 1, 2)}">0.00</span></strong>
+                        </div>
+                    </div>
+                </div>
+                <!-- Confirm Order Received -->
+
+<!-- Professional Delivery Confirmation Card -->
+<div th:if="${order.orderStatus != null and
+     #strings.equalsIgnoreCase(order.orderStatus, 'OUT_FOR_DELIVERY')}"
+     class="delivery-confirmation-card">
+
+    <div class="delivery-card-content">
+
+        <div class="delivery-icon">
+            <i class="fa-solid fa-truck-fast"></i>
+        </div>
+
+        <div class="delivery-details">
+            <h4>Your order is on its way!</h4>
+            <p>
+                Your food has been dispatched.
+                Please confirm once you have received your order.
+            </p>
+            <span class="delivery-status-label">
+                <i class="fa-solid fa-circle"></i>
+                Out for delivery
+            </span>
+        </div>
+
+    </div>
+
+    <button type="button"
+            class="delivery-confirm-btn"
+            th:attr="onclick=|document.getElementById('confirmDialog-${order.id}').showModal()|">
+
+        <i class="fa-solid fa-check"></i>
+        Confirm Delivery
+
+    </button>
+
+    <!-- Confirmation Dialog -->
+    <dialog th:id="'confirmDialog-' + ${order.id}"
+            class="delivery-confirm-dialog">
+
+        <div class="dialog-icon">
+            <i class="fa-solid fa-box-open"></i>
+        </div>
+
+        <h3>Confirm Order Delivery</h3>
+
+        <p>
+            Have you successfully received your order?
+            Please confirm to complete your order.
+        </p>
+
+        <div class="dialog-actions">
+
+            <button type="button"
+                    class="dialog-cancel-btn"
+                    th:attr="onclick=|document.getElementById('confirmDialog-${order.id}').close()|">
+                Not Yet
+            </button>
+
+            <form th:action="@{/orders/{id}/confirm-received(id=${order.id})}"
+                  method="post">
+
+                <button type="submit"
+                        class="dialog-confirm-btn">
+                    Yes, I Received It
+                </button>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+</div>
+
+                <div class="detail-panel payment-panel">
+                    <h3>Payment & Delivery Information</h3>
+
+                    <div class="payment-grid">
+                        <div class="detail-item">
+                            <span>Payment Method</span>
+                            <strong th:text="${order.paymentMethod}">UPI</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Payment Status</span>
+                            <strong th:text="${order.paymentStatus}">PENDING</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Customer Name</span>
+                            <strong th:text="${order.customerName}">Customer</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Delivery Address</span>
+                            <strong th:text="${order.address + ', ' + order.city
+                                + ' - ' + order.pincode}">Address</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Phone Number</span>
+                            <strong th:text="${order.phone}">Phone</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Order Date & Time</span>
+                            <strong th:text="${order.createdAt != null
+                                ? #temporals.format(order.createdAt,
+                                    'dd MMM yyyy, hh:mm a')
+                                : 'Not available'}">Date</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback appears only inside this order with Interactive Star Rating -->
+                <div class="detail-panel feedback-panel">
+                    <div class="feedback-heading">
+                        <div>
+                            <p class="small-label">SHARE YOUR EXPERIENCE</p>
+                            <h3>Rate Your Meals</h3>
+                            <p>Help us improve by rating individual items in this order.</p>
+                        </div>
+                        <span class="feedback-emoji">⭐</span>
+                    </div>
+
+                    <form th:each="item : ${order.items}"
+                          th:action="@{/feedback/submit}"
+                          method="post" class="feedback-form">
+
+                        <input type="hidden" name="orderId"
+                               th:value="${order.id}">
+                        <input type="hidden" name="foodId"
+                               th:value="${item.foodId}">
+
+                        <h4 th:text="${item.name}">Food Name</h4>
+
+                        <div class="form-field">
+                            <label>How was the taste and quality?</label>
+                            
+                            <!-- Interactive Star Rating Component -->
+                            <div class="star-rating-group">
+                                <input type="radio" th:id="${'star5-' + order.id + '-' + item.foodId}" name="rating" value="5" required />
+                                <label th:for="${'star5-' + order.id + '-' + item.foodId}" title="5 stars"><i class="fa-solid fa-star"></i></label>
+                                
+                                <input type="radio" th:id="${'star4-' + order.id + '-' + item.foodId}" name="rating" value="4" />
+                                <label th:for="${'star4-' + order.id + '-' + item.foodId}" title="4 stars"><i class="fa-solid fa-star"></i></label>
+                                
+                                <input type="radio" th:id="${'star3-' + order.id + '-' + item.foodId}" name="rating" value="3" />
+                                <label th:for="${'star3-' + order.id + '-' + item.foodId}" title="3 stars"><i class="fa-solid fa-star"></i></label>
+                                
+                                <input type="radio" th:id="${'star2-' + order.id + '-' + item.foodId}" name="rating" value="2" />
+                                <label th:for="${'star2-' + order.id + '-' + item.foodId}" title="2 stars"><i class="fa-solid fa-star"></i></label>
+                                
+                                <input type="radio" th:id="${'star1-' + order.id + '-' + item.foodId}" name="rating" value="1" />
+                                <label th:for="${'star1-' + order.id + '-' + item.foodId}" title="1 star"><i class="fa-solid fa-star"></i></label>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label>Additional Comments</label>
+                            <textarea name="comment" rows="3" maxlength="1000"
+                                      placeholder="Tell us about packing, flavor, or delivery speed..."></textarea>
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            Submit Feedback
+                        </button>
+                    </form>
+                </div>
+
+            </section>
+
+            <footer class="page-footer">
+                Sakshi Mess · Fresh, Hygienic & Authentic Homemade Meals
+            </footer>
+
+        </div>
+    </main>
+</div>
+</body>
+</html>
